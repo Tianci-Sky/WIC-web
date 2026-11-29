@@ -1,0 +1,17 @@
+flowchart TD
+    A[PlayerAdded] --> B[DataService: LoadAsync with session lock]
+    B --> C{Loaded?}
+    C -- No --> D[Retry 3x with backoff]
+    D --> C
+    C -- Yes --> E[Validate schema]
+    E --> F{Version current?}
+    F -- No --> G[Backup + run migrations]
+    G --> H[Migrate OK?]
+    H -- No --> I[Rollback + alert; do not enter]
+    H -- Yes --> J[ProfileReady]
+    F -- Yes --> J
+    J --> K[Gameplay]
+    K --> L[Autosave every 60s if dirty]
+    K --> M[Save on purchase / reward / lesson / wish]
+    K --> N[PlayerRemoving: Save + Release]
+    K --> O[BindToClose: flush all with 25s budget]

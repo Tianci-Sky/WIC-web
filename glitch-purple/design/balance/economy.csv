@@ -1,0 +1,19 @@
+id,currency,source,amount,cap,notes
+gold.quest,gold,任務,50-200,daily 2000,一次性與每日
+gold.enemy,gold,敵人,5-20,daily 2000,訓練怪
+gold.boss,gold,Boss,100-300,daily 1 次,Boss 獎勵
+gold.daily,gold,每日登入,100,每日,7 日循環
+credits.lesson,credits,課程首次,20-40,每門一次,依課程
+credits.lesson_repeat,credits,課程重複,5,每日 20,練習獎勵
+credits.quest,credits,每週任務,50,每週,—
+shards.boss,shards,Boss 首殺,10,每週,每週首殺
+shards.boss_repeat,shards,Boss 重複,3,每日 1 次,—
+shards.weekly,shards,每週任務,5,每週,—
+gold.upgrade,gold,武器升級,200-5000,—,+0～+10
+gold.shop,gold,商店,300-1500,—,練習弓／稀有
+gold.food,gold,食物 Buff,50,—,30 分鐘
+credits.cosmetic,credits,學院商店,50-300,—,稱號／制服
+shards.draw,shards,免費武器抽取,10,—,40 抽保底
+shards.skill,shards,技能升級,5-20,—,精通碎片
+prism.pack,prism,Robux,100-450,—,純外觀
+prism.daily,prism,贊助者,5,每日,Game Pass

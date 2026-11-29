@@ -1,0 +1,13 @@
+id,ability_id,slot,name_zh,name_en,kind,base_damage,scaling,cooldown_s,energy_cost,cast_time_s,range_studs,radius_studs,hits,status_effect,anim_id,vfx_id,sfx_id
+skill.water.tide_slash,ability.water.tide,1,潮刃,Tide Slash,melee,6,0.90,6,15,0.2,8,6,1,wet,anim.water.slash,vfx.water.tide,sfx.water.tide
+skill.water.aqua_bullet,ability.water.tide,2,水彈,Aqua Bullet,projectile,4,0.70,3,10,0.3,40,0,1,wet,anim.water.cast,vfx.water.bullet,sfx.water.bullet
+skill.water.riptide_guard,ability.water.tide,3,潮汐守護,Riptide Guard,buff,30,0.00,12,25,0.2,0,0,1,shield,anim.water.guard,vfx.water.guard,sfx.water.guard
+skill.water.maelstrom,ability.water.tide,4,漩渦,Maelstrom,aoe,12,1.80,30,50,0.8,0,12,1,wet,anim.water.ultimate,vfx.water.maelstrom,sfx.water.maelstrom
+skill.fire.ember_slash,ability.fire.ember,1,燼斬,Ember Slash,melee,8,0.90,6,15,0.2,8,6,1,burn,anim.fire.slash,vfx.fire.slash,sfx.fire.slash
+skill.fire.flame_bolt,ability.fire.ember,2,火焰彈,Flame Bolt,projectile,6,0.75,3,10,0.3,40,0,1,burn,anim.fire.cast,vfx.fire.bolt,sfx.fire.bolt
+skill.fire.cinder_step,ability.fire.ember,3,灰燼步,Cinder Step,dash,0,0.00,10,20,0.1,12,0,1,burn,anim.fire.dash,vfx.fire.dash,sfx.fire.dash
+skill.fire.inferno,ability.fire.ember,4,煉獄,Inferno,aoe,18,1.80,30,50,0.8,0,12,1,burn,anim.fire.ultimate,vfx.fire.inferno,sfx.fire.inferno
+skill.lightning.arc_lance,ability.lightning.storm,1,電弧突刺,Arc Lance,melee,6,0.85,5,15,0.2,8,6,1,shock,anim.lightning.slash,vfx.lightning.arc,sfx.lightning.arc
+skill.lightning.chain_spark,ability.lightning.storm,2,連鎖電光,Chain Spark,projectile,2,0.70,8,20,0.3,35,8,3,shock,anim.lightning.cast,vfx.lightning.chain,sfx.lightning.chain
+skill.lightning.volt_guard,ability.lightning.storm,3,電場護壁,Volt Guard,buff,25,0.00,14,25,0.2,0,0,1,shield,anim.lightning.guard,vfx.lightning.guard,sfx.lightning.guard
+skill.lightning.thunderfall,ability.lightning.storm,4,落雷,Thunderfall,aoe,22,1.80,35,50,0.8,0,14,1,shock,anim.lightning.ultimate,vfx.lightning.thunderfall,sfx.lightning.thunderfall

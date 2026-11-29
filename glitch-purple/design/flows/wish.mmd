@@ -1,0 +1,18 @@
+flowchart TD
+    A[Player enters wish altar] --> B[WishUI: input <=60 chars]
+    B --> C[Server: TextService filter + PII check]
+    C -- Reject --> D[Show guidance]
+    C -- Pass --> E[Local matcher: tags + synonyms]
+    E --> F{Confidence >= 0.6?}
+    F -- Yes --> G[Contract preview]
+    F -- No --> H{Gateway enabled?}
+    H -- Yes --> I[POST /v1/wish/interpret]
+    I --> J{Valid JSON + allowlist?}
+    J -- Yes --> G
+    J -- No --> K[Local fallback or 3 choices]
+    H -- No --> K
+    K --> G
+    G --> L[Player confirms]
+    L --> M[Grant ability + 4 skills]
+    M --> N[Save profile + Codex]
+    N --> O[Cooldown 24h]

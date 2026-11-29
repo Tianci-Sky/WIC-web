@@ -1,0 +1,4 @@
+id,element,name_zh,name_en,tier,description,passive,release_phase
+ability.water.tide,water,潮汐契約,Tide Contract,1,水元素近戰持續型異能,命中回 2 能量,launch
+ability.fire.ember,fire,餘燼契約,Ember Contract,1,火元素近戰爆發型異能,燃燒 +5% 傷害,launch
+ability.lightning.storm,lightning,雷鳴契約,Storm Contract,1,雷元素遠程控制型異能,導電 +10% 傷害,launch

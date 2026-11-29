@@ -1,0 +1,419 @@
+openapi: 3.1.0
+info:
+  title: Wish Contract API
+  version: 0.1.0
+  description: |
+    Server-to-server API for Glitch Purple. The Roblox game server calls these
+    endpoints with a bearer token from Roblox Secrets. No player PII is sent.
+    The API only returns structured tags; it never returns player-facing prose.
+servers:
+  - url: https://api.wishcontract.dpdns.org
+    description: Production
+  - url: https://staging-api.wishcontract.dpdns.org
+    description: Staging
+tags:
+  - name: wish
+    description: Wish interpretation and matching support
+  - name: codex
+    description: Public world codex
+  - name: support
+    description: Player support
+  - name: link
+    description: Optional Roblox account linking
+
+paths:
+  /v1/health:
+    get:
+      tags: [wish]
+      summary: Health check
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "503":
+          description: Service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /v1/wish/interpret:
+    post:
+      tags: [wish]
+      summary: Interpret a wish into allowed tags
+      description: |
+        Validates the wish text, checks rate limits, and returns structured tags
+        from the allowed lists. The game server performs the final ability match
+        locally and never accepts arbitrary IDs from this response.
+      operationId: interpretWish
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/Timestamp"
+        - $ref: "#/components/parameters/Nonce"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WishRequest"
+      responses:
+        "200":
+          description: Tags returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WishResponse"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Unauthorized or replayed request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Rate limited
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Model unavailable; client should fall back locally
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /v1/public/codex:
+    get:
+      tags: [codex]
+      summary: Public codex entries
+      description: Only canon + public entries. Cache for one hour.
+      operationId: getPublicCodex
+      responses:
+        "200":
+          description: Public codex
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CodexResponse"
+
+  /v1/support/report:
+    post:
+      tags: [support]
+      summary: Submit a support report
+      operationId: submitSupportReport
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SupportReport"
+      responses:
+        "201":
+          description: Report accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SupportTicket"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /v1/link/start:
+    post:
+      tags: [link]
+      summary: Start a device-code style account link
+      description: Optional Phase W4 feature. Returns a short code the player enters on the website.
+      operationId: startAccountLink
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Link code created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LinkStart"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /v1/link/verify:
+    post:
+      tags: [link]
+      summary: Verify an account link code
+      operationId: verifyAccountLink
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LinkVerify"
+      responses:
+        "200":
+          description: Link verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LinkResult"
+        "400":
+          description: Invalid or expired code
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+
+  parameters:
+    Timestamp:
+      name: X-WIC-Timestamp
+      in: header
+      required: true
+      description: Unix seconds; must be within 60 seconds of server time.
+      schema:
+        type: string
+        pattern: "^[0-9]{10}$"
+    Nonce:
+      name: X-WIC-Nonce
+      in: header
+      required: true
+      description: Unique per request; reused nonces are rejected for 10 minutes.
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 64
+
+  schemas:
+    Health:
+      type: object
+      required: [status, version]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        version:
+          type: string
+
+    Localized:
+      type: object
+      required: [zh-Hant]
+      properties:
+        zh-Hant:
+          type: string
+        en:
+          type: string
+
+    Allowed:
+      type: object
+      required: [elements, ranges, roles, tones, visuals]
+      properties:
+        elements:
+          type: array
+          items:
+            type: string
+            enum: [water, fire, lightning, wind, earth, light, shadow]
+        ranges:
+          type: array
+          items:
+            type: string
+            enum: [melee, ranged, mixed]
+        roles:
+          type: array
+          items:
+            type: string
+            enum: [burst, sustain, control, support]
+        tones:
+          type: array
+          items:
+            type: string
+            enum: [gentle, fierce, mysterious, noble]
+        visuals:
+          type: array
+          items:
+            type: string
+            enum: [ocean, flame, storm, light, void]
+
+    WishRequest:
+      type: object
+      required: [text, locale, allowed]
+      additionalProperties: false
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 60
+        locale:
+          type: string
+          enum: [zh-Hant, en]
+        allowed:
+          $ref: "#/components/schemas/Allowed"
+
+    WishResponse:
+      type: object
+      required: [element, range, role, tone, visual, confidence]
+      additionalProperties: false
+      properties:
+        element:
+          type: string
+          enum: [water, fire, lightning, wind, earth, light, shadow]
+        range:
+          type: string
+          enum: [melee, ranged, mixed]
+        role:
+          type: string
+          enum: [burst, sustain, control, support]
+        tone:
+          type: string
+          enum: [gentle, fierce, mysterious, noble]
+        visual:
+          type: string
+          enum: [ocean, flame, storm, light, void]
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        matchedAbilityIds:
+          type: array
+          items:
+            type: string
+            pattern: "^ability\\.[a-z_]+\\.[a-z_]+$"
+
+    CodexEntry:
+      type: object
+      required: [id, category, title, body, updatedAt]
+      properties:
+        id:
+          type: string
+          pattern: "^codex\\.[a-z_]+\\.[a-z_]+$"
+        category:
+          type: string
+          enum: [history, magic, geography, creature, academy]
+        title:
+          $ref: "#/components/schemas/Localized"
+        body:
+          $ref: "#/components/schemas/Localized"
+        updatedAt:
+          type: string
+          format: date
+
+    CodexResponse:
+      type: object
+      required: [version, generatedAt, entries]
+      properties:
+        version:
+          type: integer
+          minimum: 1
+        generatedAt:
+          type: string
+          format: date-time
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/CodexEntry"
+
+    SupportReport:
+      type: object
+      required: [category, message]
+      additionalProperties: false
+      properties:
+        category:
+          type: string
+          enum: [bug, account, purchase, report, privacy, other]
+        message:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        contact:
+          type: string
+          maxLength: 120
+        playerHash:
+          type: string
+          maxLength: 64
+
+    SupportTicket:
+      type: object
+      required: [ticketId]
+      properties:
+        ticketId:
+          type: string
+
+    LinkStart:
+      type: object
+      required: [code, expiresAt]
+      properties:
+        code:
+          type: string
+          minLength: 6
+          maxLength: 6
+        expiresAt:
+          type: string
+          format: date-time
+
+    LinkVerify:
+      type: object
+      required: [code]
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          minLength: 6
+          maxLength: 6
+
+    LinkResult:
+      type: object
+      required: [linked]
+      properties:
+        linked:
+          type: boolean
+        username:
+          type: string
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          enum: [invalid_request, unauthorized, rate_limited, unavailable, not_found]
+        requestId:
+          type: string

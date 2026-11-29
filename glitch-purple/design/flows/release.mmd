@@ -1,0 +1,17 @@
+flowchart TD
+    A[PR] --> B[CI: format + lint + types + data + build]
+    B --> C{Pass?}
+    C -- No --> D[Fix]
+    D --> A
+    C -- Yes --> E[Review + merge]
+    E --> F[Build .rbxlx]
+    F --> G[Dev place test]
+    G --> H[Staging place test with separate DataStore]
+    H --> I{QA checklist pass?}
+    I -- No --> D
+    I -- Yes --> J[Tag version]
+    J --> K[Production publish off-peak]
+    K --> L[Monitor 30 min: errors + FPS + retention]
+    L --> M{Healthy?}
+    M -- No --> N[Rollback to previous place version]
+    M -- Yes --> O[Announcement + Devlog]

@@ -1,0 +1,5 @@
+id,name_zh,type,level,hp,damage,phases,loot,notes
+enemy.training_dummy,訓練假人,dummy,1,500,0,none,none,不會移動
+enemy.training_slime,訓練史萊姆,enemy,2,120,8,none,gold 5-10,基礎追擊
+enemy.academy_wisp,學院微光,enemy,3,90,12,none,gold 8-15,遠程
+boss.rift_beast,裂隙獸,boss,10,3000,25,3,gold 300|shards 10|weapon.moonlit_blade 3%|weapon.rift_staff 2%,每週首殺

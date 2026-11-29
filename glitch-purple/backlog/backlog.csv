@@ -1,0 +1,141 @@
+id,epic,task,owner,phase,estimate_days,depends_on,acceptance
+GP-001,文件,建立 00-INDEX 與 25 模組 traceability,Sky,P0,0.5,none,25/25 有落點
+GP-002,決策,確認 D1-D15,Shared,P0,0.5,none,有日期與批准人
+GP-003,法務,收益分配與 IP 協議,Shared,P0,1,none,雙方簽名
+GP-004,帳號,建立 Roblox Group 與 Experience,Sky,P0,1,none,可 Team Create
+GP-005,帳號,2FA 與信箱與 ID 驗證,Shared,P0,1,GP-004,兩個帳號完成
+GP-006,工具,安裝 Rokit 與 Rojo 與 Wally,Sky,P0,0.5,GP-004,指令可用
+GP-007,工具,建立 GitHub repo 與 CI,Sky,P0,1,GP-006,main 有保護
+GP-008,網站,取得 repo 與部署權限,Sky,P0,1,none,可 preview deploy
+GP-009,網站,11 URL 稽核,Sky,P0,0.5,GP-008,文件記錄
+GP-010,美術,mood board 與 palette,Season,P0,2,none,20 張參考
+GP-011,美術,核心 3D 資產清單（60+）,Season,P0,1,GP-010,每項有優先級
+GP-012,世界觀,12 章骨架,Season,P0,2,none,每章有待確認
+GP-013,UI,10 個 wireframe,Sky,P0,2,none,可看
+GP-014,骨架,default.project 與 rokit 與 wally,Sky,P0,1,GP-006,JSON 合法
+GP-015,資料,10 張 CSV 初版,Sky,P0,2,GP-011,可解析
+GP-016,清單,200+ checklist,Shared,P0,1,GP-012,每項有 owner 與 phase
+GP-017,backlog,120+ 條,Shared,P0,1,GP-016,可排序
+GP-018,測試,Phase 0 驗證腳本,Sky,P0,1,GP-015,退出碼 0
+GP-019,會議,Phase 0 驗收,Shared,P0,0.5,全部,文件批准
+GP-020,環境,Dev 與 Staging 與 Prod place,Sky,P0,1,GP-004,三個 place
+GP-021,地圖,校門 blockout,Season,P2,2,GP-019,出生點與鏡頭
+GP-022,地圖,廣場 blockout,Season,P2,2,GP-021,四條路可走
+GP-023,地圖,教學樓 blockout,Season,P2,3,GP-022,2 教室與醫務室
+GP-024,地圖,圖書館 blockout,Season,P2,2,GP-022,一樓可讀
+GP-025,地圖,訓練場 blockout,Season,P2,3,GP-022,假人與靶與 Boss 區
+GP-026,地圖,食堂 blockout,Season,P2,2,GP-022,可坐
+GP-027,地圖,動線測試,Shared,P2,0.5,GP-021,30 秒到廣場
+GP-028,地圖,Zone 與 Region,Sky,P2,2,GP-027,進入通知
+GP-029,地圖,Streaming 設定,Sky,P2,1,GP-027,手機不卡
+GP-030,地圖,晝夜系統,Sky,P2,1,GP-029,20 分鐘循環
+GP-031,地圖,光照與氣氛,Season,P2,2,GP-030,白天與黃昏
+GP-032,NPC,生成與互動框架,Sky,P2,3,GP-028,可對話
+GP-033,NPC,6 教師與 4 教官與 4 服務外觀,Season,P2,5,GP-032,可辨識
+GP-034,NPC,8 學生變體,Season,P2,3,GP-033,不重複
+GP-035,NPC,對話與商店與圖書館員,Sky,P2,3,GP-032,可開 UI
+GP-036,戰鬥,BasicAttackService,Sky,P3,3,GP-035,可學與裝備與連段
+GP-037,戰鬥,徒手 4 連段,Sky,P3,2,GP-036,命中窗口正確
+GP-038,戰鬥,單手劍 3 連段,Sky,P3,2,GP-036,可蓄力
+GP-039,戰鬥,WeaponService,Sky,P3,2,GP-036,裝備與相容
+GP-040,戰鬥,練習長劍與拳套,Season,P3,2,GP-039,模型與 Attachment
+GP-041,戰鬥,CombatService 傷害,Sky,P3,3,GP-036,與文件一致
+GP-042,戰鬥,生命與死亡與重生,Sky,P3,2,GP-041,5 秒重生
+GP-043,戰鬥,格擋與招架與閃避,Sky,P3,3,GP-041,可感知
+GP-044,戰鬥,Poise 與硬直,Sky,P3,2,GP-043,重擊可破
+GP-045,戰鬥,伺服器命中判定,Sky,P3,3,GP-041,改客戶端無效
+GP-046,戰鬥,假人與訓練怪,Sky,P3,2,GP-042,可打
+GP-047,戰鬥,傷害數字與 VFX,Sky,P3,2,GP-041,清楚
+GP-048,戰鬥,戰鬥音效 10 個,Season,P3,2,GP-041,有回饋
+GP-049,戰鬥,徒手與劍動畫,Season,P3,4,GP-037,30 FPS
+GP-050,戰鬥,手機戰鬥 UI,Sky,P3,2,GP-037,可連段
+GP-051,異能,AbilityService,Sky,P4,3,GP-045,4 技能可放
+GP-052,異能,能量與冷卻,Sky,P4,2,GP-051,與文件一致
+GP-053,異能,水 4 技能,Sky,P4,3,GP-051,傷害與狀態
+GP-054,異能,配置 UI,Sky,P4,2,GP-051,可換 4 格
+GP-055,異能,打斷與退能量,Sky,P4,1,GP-052,50% 返還
+GP-056,異能,技能升級,Sky,P4,2,GP-053,+5% 每級
+GP-057,異能,水 VFX,Season,P4,3,GP-053,4 個可辨識
+GP-058,異能,水 SFX,Season,P4,2,GP-053,4 個
+GP-059,異能,施法動畫,Season,P4,3,GP-053,可打斷
+GP-060,異能,技能存檔與測試,Sky,P4,1,GP-056,重進仍在
+GP-061,學院,LessonService,Sky,P5,3,GP-060,5 階段
+GP-062,學院,魔法基礎課,Sky,P5,2,GP-061,4 分鐘
+GP-063,學院,元素理論課,Sky,P5,2,GP-061,可完成
+GP-064,學院,考核與評分,Sky,P5,2,GP-062,A/B/C/F
+GP-065,學院,出席與連續獎勵,Sky,P5,1,GP-064,7 日寶箱
+GP-066,學院,斷線續與存檔,Sky,P5,1,GP-061,可續
+GP-067,學院,6 課程腳本,Season,P5,5,GP-062,3-6 分鐘
+GP-068,學院,教師台詞,Season,P5,3,GP-067,可跳過
+GP-069,Codex,資料與解鎖,Sky,P5,3,GP-061,20 條
+GP-070,Codex,圖書館 UI,Sky,P5,3,GP-069,分類與搜尋
+GP-071,Codex,20 條文案,Season,P5,5,GP-012,canon 標記
+GP-072,Codex,公開 Codex 匯出,Sky,P5,2,GP-069,JSON 產生
+GP-073,學院,課程遙測,Sky,P5,1,GP-062,完成率
+GP-074,學院,課程安全,Sky,P5,1,GP-062,不能跳步領獎
+GP-075,學院,課程試玩,Shared,P5,1,GP-067,10 分鐘完成
+GP-076,許願,許願 UI,Sky,P6,3,GP-070,輸入與範例
+GP-077,許願,過濾與 PII,Sky,P6,2,GP-076,拒絕
+GP-078,許願,本地匹配,Sky,P6,4,GP-077,50 條測試
+GP-079,許願,契約預覽與確認,Sky,P6,2,GP-078,可重輸
+GP-080,許願,發放與重複轉碎片,Sky,P6,2,GP-079,正確
+GP-081,許願,冷卻與重抽,Sky,P6,1,GP-080,24h
+GP-082,許願,Gateway Client,Sky,P6,2,GP-078,可呼叫
+GP-083,許願,Gateway Worker,Sky,P6,4,GP-082,health 200
+GP-084,許願,fallback 與成本與斷路,Sky,P6,2,GP-083,不卡
+GP-085,經濟,錢包與商店,Sky,P6,3,GP-080,伺服器價格
+GP-086,經濟,免費抽與保底,Sky,P6,3,GP-085,60/30/9/1
+GP-087,經濟,武器升級,Sky,P6,2,GP-085,+0 到 +10
+GP-088,經濟,每日與每週任務,Sky,P6,3,GP-085,可領獎
+GP-089,經濟,經濟遙測,Sky,P6,1,GP-086,產出與消耗
+GP-090,經濟,購買安全,Sky,P6,2,GP-085,重放不重複
+GP-091,多人,敵人 AI,Sky,P7,3,GP-090,巡邏與追擊
+GP-092,多人,Boss AI,Sky,P7,4,GP-091,3 階段
+GP-093,多人,Boss 技能與預警,Sky,P7,3,GP-092,可閃
+GP-094,多人,Boss 獎勵,Sky,P7,2,GP-093,正確
+GP-095,多人,組隊與邀請,Sky,P7,3,GP-091,可組
+GP-096,多人,隊伍獎勵,Sky,P7,2,GP-095,公平
+GP-097,多人,競技場 PvP,Sky,P7,4,GP-095,雙方同意
+GP-098,多人,配對與分級,Sky,P7,2,GP-097,1-10 等
+GP-099,多人,Boss 模型與動畫,Season,P7,6,GP-092,3 階段可辨
+GP-100,多人,8 人測試,Shared,P7,1,GP-094,可通關
+GP-101,音訊,8 首音樂,Shared,P8,10,GP-075,可循環
+GP-102,音訊,30 必要 SFX,Shared,P8,5,GP-075,有 manifest
+GP-103,音訊,AudioController,Sky,P8,3,GP-101,2D 與 3D
+GP-104,音訊,音量與動態音樂,Sky,P8,2,GP-103,切換
+GP-105,美術,6 區美術二輪,Season,P8,10,GP-035,可截圖
+GP-106,美術,22 首發 NPC 外觀（+2 Phase 8）,Season,P8,6,GP-034,可辨識
+GP-107,美術,UI 圖示 60 個,Season,P8,4,GP-013,風格一致
+GP-108,UI,UI 打磨,Sky,P8,5,GP-013,手機不破版
+GP-109,在地化,繁中與英文,Sky,P8,3,GP-108,無缺 key
+GP-110,效能,效能優化,Sky,P8,4,GP-105,手機 30 FPS
+GP-111,上線,資料遷移演練,Sky,P9,2,GP-090,fixture 全過
+GP-112,上線,備份與還原,Sky,P9,1,GP-111,可還原
+GP-113,上線,20 人壓測,Sky,P9,2,GP-099,heartbeat 達標
+GP-114,上線,手機低階測試,Sky,P9,2,GP-110,30 FPS
+GP-115,上線,安全測試,Sky,P9,3,GP-097,遠端矩陣
+GP-116,上線,付費測試,Sky,P9,2,GP-090,冪等
+GP-117,上線,年齡分級與合規,Sky,P9,1,GP-116,已提交
+GP-118,上線,Alpha 與 Beta,Shared,P9,5,GP-114,回饋整理
+GP-119,上線,上線檢查與發布,Sky,P9,2,全部,全綠
+GP-120,上線,上線後監控與報告,Sky,P9,1,GP-119,無 S1
+GP-121,網站,W0 稽核與技術決策,Sky,W0,2,GP-008,可改站
+GP-122,網站,W1 遊戲頁改版,Sky,W1,3,GP-121,可對外
+GP-123,網站,W1 FAQ 與 Support 與 Privacy 與 Terms,Sky,W1,4,GP-121,上線
+GP-124,網站,W2 Wish Gateway Worker,Sky,W2,4,GP-083,health 200
+GP-125,網站,W2 限流與成本與告警,Sky,W2,2,GP-124,可停用
+GP-126,網站,W3 公開 Codex 同步,Sky,W3,2,GP-072,一致
+GP-127,網站,W3 Devlog 流程,Sky,W3,2,GP-122,每兩週
+GP-128,網站,W3 Press Kit,Sky,W3,2,GP-122,可下載
+GP-129,網站,W4 OAuth 連結,Sky,W4,5,GP-124,可解除
+GP-130,網站,SEO 與分析,Sky,W1,2,GP-122,Lighthouse 90
+GP-131,內容,6 門課程內容,Season,P5,5,GP-067,可教
+GP-132,內容,22 NPC 對話,Season,P5,6,GP-033,可互動
+GP-133,內容,Codex 插圖 5 張,Season,P5,4,GP-071,風格一致
+GP-134,行銷,遊戲 icon 2 版,Season,P8,3,GP-010,可 A/B
+GP-135,行銷,3 縮圖與 8 截圖,Season,P8,4,GP-105,可上線
+GP-136,行銷,30 秒預告,Shared,P8,5,GP-105,可發布
+GP-137,行銷,Press kit 內容,Sky,P8,2,GP-128,可下載
+GP-138,行銷,Beta 招募,Shared,P9,2,GP-135,100 人
+GP-139,行銷,上線公告,Shared,P9,1,GP-119,網站與 Roblox
+GP-140,營運,第一個月 patch,Sky,P9,5,GP-120,發布

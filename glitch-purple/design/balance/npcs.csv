@@ -1,0 +1,25 @@
+id,name_zh,role,location,schedule,dialogue_id,services
+npc.teacher.magic,魔法導師,teacher,教學樓 A,08:00-20:00,dlg.teacher.magic,魔法基礎|異能提示
+npc.teacher.element,元素導師,teacher,教學樓 B,08:00-20:00,dlg.teacher.element,元素理論|反應提示
+npc.teacher.combat,戰鬥導師,teacher,訓練場,08:00-20:00,dlg.teacher.combat,戰鬥基礎|PvP 教學
+npc.teacher.weapon,武器導師,teacher,訓練場,08:00-20:00,dlg.teacher.weapon,武器操作|升級
+npc.teacher.practical,實戰導師,teacher,訓練場,08:00-20:00,dlg.teacher.practical,實戰訓練|Boss 提示
+npc.teacher.history,歷史導師,teacher,圖書館,08:00-20:00,dlg.teacher.history,世界知識|Codex
+npc.trainer.unarmed,格鬥教官,trainer,訓練場,08:00-20:00,dlg.trainer.unarmed,style.unarmed
+npc.trainer.sword,劍術教官,trainer,訓練場,08:00-20:00,dlg.trainer.sword,style.one_hand
+npc.trainer.bow,弓術導師,trainer,訓練場,08:00-20:00,dlg.trainer.bow,style.bow
+npc.trainer.staff,法杖導師,trainer,訓練場,08:00-20:00,dlg.trainer.staff,style.staff
+npc.trainer.dual,雙持導師,trainer,訓練場,09:00-18:00,dlg.trainer.dual,style.dual
+npc.trainer.polearm,長柄導師,trainer,訓練場,09:00-18:00,dlg.trainer.polearm,style.polearm
+npc.service.shop,學院商店,service,廣場,08:00-20:00,dlg.service.shop,shop
+npc.service.library,圖書館員,service,圖書館,08:00-20:00,dlg.service.library,codex
+npc.service.cafeteria,食堂阿姨,service,食堂,07:00-21:00,dlg.service.cafeteria,food
+npc.service.nurse,醫務員,service,教學樓,24h,dlg.service.nurse,heal|respawn
+npc.student.a,學生 A,student,廣場,08:00-20:00,dlg.student.a,chat
+npc.student.b,學生 B,student,食堂,08:00-20:00,dlg.student.b,chat
+npc.student.c,學生 C,student,圖書館,08:00-20:00,dlg.student.c,chat
+npc.student.d,學生 D,student,訓練場,08:00-20:00,dlg.student.d,chat
+npc.student.e,學生 E,student,教學樓,08:00-20:00,dlg.student.e,chat
+npc.student.f,學生 F,student,廣場,08:00-20:00,dlg.student.f,chat
+npc.student.g,學生 G,student,食堂,08:00-20:00,dlg.student.g,chat
+npc.student.h,學生 H,student,圖書館,08:00-20:00,dlg.student.h,chat

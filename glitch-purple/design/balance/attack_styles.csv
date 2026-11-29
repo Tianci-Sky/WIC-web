@@ -1,0 +1,7 @@
+id,name_zh,name_en,trainer_npc,combo_count,duration_s,range_studs,damage_sequence,knockback,air_attack,charge_attack,mastery_ranks,release_phase
+style.unarmed,徒手格鬥,Unarmed,npc.trainer.unarmed,4,1.8,3.5,8|8|12|18,low,yes,no,F-S,launch
+style.one_hand,單手劍術,One-Handed Sword,npc.trainer.sword,3,2.0,4.5,13|14|26,medium,yes,yes,F-S,launch
+style.bow,弓術,Bow,npc.trainer.bow,1,1.2,60,30-70,low,no,yes,F-S,launch
+style.staff,法杖攻擊,Staff,npc.trainer.staff,1,1.4,40,28,low,no,yes,F-S,launch
+style.dual,雙持武器,Dual Wield,npc.trainer.dual,5,2.2,3.8,8|8|8|8|8,low,yes,no,F-S,phase8
+style.polearm,長柄武器,Polearm,npc.trainer.polearm,3,2.6,6.5,16|18|31,high,no,yes,F-S,phase8

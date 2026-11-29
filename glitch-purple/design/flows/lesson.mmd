@@ -1,0 +1,14 @@
+flowchart TD
+    A[Talk to teacher NPC] --> B[LessonService: Start course]
+    B --> C[Brief: 30-45s, skippable]
+    C --> D[Demo: teacher shows skill]
+    D --> E[Practice: objectives N]
+    E --> F{All objectives done?}
+    F -- No --> E
+    F -- Yes --> G[Assessment: quiz or practical]
+    G --> H{Pass?}
+    H -- No --> I[Retry from assessment]
+    I --> G
+    H -- Yes --> J[Reward: credits + mastery + Codex]
+    J --> K[Save progress]
+    K --> L[Unlock next course]

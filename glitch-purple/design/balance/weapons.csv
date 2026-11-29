@@ -1,0 +1,9 @@
+id,name_zh,name_en,rarity,style_tags,power,speed,defense,passive,source,release_phase
+weapon.training_blade,練習長劍,Training Blade,Common,style.one_hand,8,1.00,2,none,新手任務,launch
+weapon.academy_staff,學院法杖,Academy Staff,Common,style.staff,7,1.00,0,+5 energy max,魔法基礎課,launch
+weapon.practice_bow,練習弓,Practice Bow,Common,style.bow,9,0.95,0,none,商店 300 金,launch
+weapon.gauntlets,格鬥拳套,Gauntlets,Common,style.unarmed,6,1.10,3,連段末擊 +10%,徒手考核,launch
+weapon.moonlit_blade,月輝長劍,Moonlit Blade,Epic,style.one_hand,18,1.05,3,夜間 +8% 傷害,Boss／抽取,launch
+weapon.rift_staff,裂隙法杖,Rift Staff,Epic,style.staff,16,1.00,2,技能命中 10% 回復 5 能量,Boss／抽取,launch
+weapon.duelist_daggers,決鬥者雙匕,Duelist Daggers,Rare,style.dual,10,1.15,0,流血,Phase 8,phase8
+weapon.apprentice_halberd,見習長柄,Apprentice Halberd,Rare,style.polearm,12,0.90,4,範圍 +1,Phase 8,phase8

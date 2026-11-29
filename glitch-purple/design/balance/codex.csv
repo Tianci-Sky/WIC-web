@@ -1,0 +1,21 @@
+id,category,title_zh,unlock_source,public,canon,notes
+codex.history.origin,history,世界的起源,世界知識課,yes,draft,待 Season 定案
+codex.history.founding,history,學院的創立,圖書館探索,yes,draft,待 Season 定案
+codex.history.war,history,過去的戰爭,Boss 首殺,no,draft,待 Season 定案
+codex.history.kingdom,history,王國的興起,主線 post-launch,yes,draft,待 Season 定案
+codex.history.calendar,history,曆法與節慶,食堂 NPC,yes,draft,待 Season 定案
+codex.magic.basics,magic,魔法基礎,魔法基礎課,yes,draft,待 Season 定案
+codex.magic.elements,magic,元素理論,元素理論課,yes,draft,待 Season 定案
+codex.magic.contract,magic,許願契約,首次許願,yes,draft,待 Season 定案
+codex.magic.glitch,magic,紫晶與故障,圖書館深處,no,draft,待 Season 定案
+codex.magic.forbidden,magic,禁忌研究,Phase 8,no,draft,待 Season 定案
+codex.geo.academy,geography,學院地理,探索 6 區,yes,draft,待 Season 定案
+codex.geo.capital,geography,王都,post-launch,yes,draft,待 Season 定案
+codex.geo.castle,geography,城堡,post-launch,no,draft,待 Season 定案
+codex.creature.slime,creature,訓練史萊姆,擊敗 10 隻,yes,draft,待 Season 定案
+codex.creature.wisp,creature,學院微光,擊敗 5 隻,yes,draft,待 Season 定案
+codex.creature.riftbeast,creature,裂隙獸,Boss 首殺,yes,draft,待 Season 定案
+codex.academy.founders,academy,創校者,世界知識課,yes,draft,待 Season 定案
+codex.academy.rules,academy,學院規章,圖書館,yes,draft,待 Season 定案
+codex.academy.teachers,academy,教師名錄,完成 3 門課,yes,draft,待 Season 定案
+codex.academy.events,academy,學院活動,首次活動,no,draft,待 Season 定案

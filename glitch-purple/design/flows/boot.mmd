@@ -1,0 +1,18 @@
+flowchart TD
+    A[Roblox Client] --> B[ReplicatedFirst LoadingScreen]
+    B --> C{ServerReady?}
+    C -- No --> C
+    C -- Yes --> D[ClientBootstrap]
+    D --> E[Controllers.Init]
+    E --> F[Wait ProfileLoaded]
+    F --> G[UI + HUD]
+    G --> H[Gameplay]
+
+    S[ServerBootstrap] --> S1[Core.Init]
+    S1 --> S2[Net.Init: create Remotes]
+    S2 --> S3[Data.Init]
+    S3 --> S4[Services.Init]
+    S4 --> S5[Services.Start]
+    S5 --> S6[Set ServerReady]
+    S6 --> S7[PlayerAdded -> Load Profile]
+    S7 --> S8[Character Spawn]

@@ -1,0 +1,12 @@
+flowchart TD
+    A[Player Input] --> B[BasicAttackController / AbilityController]
+    B --> C[Client prediction: animation + VFX]
+    B --> D[Net: Combat_Attack / Ability_Cast]
+    D --> E{Server validation}
+    E -- Fail --> F[Reject silently or error code]
+    E -- Pass --> G[CombatService: hitbox + damage]
+    G --> H[Apply HP / status / knockback]
+    H --> I[Net: HitConfirmed]
+    I --> J[Client: damage numbers + SFX]
+    H --> K[Telemetry]
+    F --> K

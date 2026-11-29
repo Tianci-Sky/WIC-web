@@ -1,0 +1,7 @@
+id,name_zh,name_en,teacher_npc,location,duration_min,objectives,rewards_credits,rewards_mastery,codex_unlock,release_phase
+course.magic_basics,魔法基礎,Magic Basics,npc.teacher.magic,教學樓 A,4,聽 3 句|看示範|打 3 靶|3 題測驗,25,50,codex.magic.basics,launch
+course.elements,元素理論,Element Theory,npc.teacher.element,教學樓 B,5,元素反應示範|配對|實作,30,60,codex.magic.elements,launch
+course.combat,戰鬥基礎,Combat Basics,npc.teacher.combat,訓練場,5,閃避 3 次|格擋 1 次|5 連段,30,60,none,launch
+course.weapons,武器操作,Weapon Handling,npc.teacher.weapon,訓練場,4,裝備|弱點攻擊|切換,25,50,none,launch
+course.practical,實戰訓練,Practical Training,npc.teacher.practical,訓練場,6,60 秒生存|擊敗 2 隻訓練怪,40,80,none,launch
+course.world,世界知識,World Knowledge,npc.teacher.history,圖書館,4,讀 3 本書|5 題測驗,20,40,codex.history.origin|codex.academy.founders,launch
