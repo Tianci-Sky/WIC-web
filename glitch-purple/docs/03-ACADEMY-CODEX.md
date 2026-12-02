@@ -17,14 +17,13 @@
 
 | ID | 課程 | 教師 NPC | 地點 | 時長 | 核心互動 | 獎勵 |
 |---|---|---|---|---|---|---|
-| course.magic_basics | 魔法基礎 | npc.teacher.magic | 教學樓 A | 4 分 | 聽 3 句 → 看示範 → 打 3 靶 → 3 題測驗 | 學分 25、Codex 1、異能操作 |
-| course.elements | 元素理論 | npc.teacher.element | 教學樓 B | 5 分 | 元素反應示範 → 配對 → 實作 | 學分 30、Codex 1、反應知識 |
-| course.combat | 戰鬥基礎 | npc.teacher.combat | 訓練場 | 5 分 | 閃避 3 次 → 格擋 1 次 → 5 連段 | 學分 30、Stamina 技巧 |
-| course.weapons | 武器操作 | npc.teacher.weapon | 訓練場 | 4 分 | 裝備 → 弱點攻擊 → 切換 | 學分 25、武器精通 |
-| course.practical | 實戰訓練 | npc.teacher.practical | 訓練場 | 6 分 | 60 秒生存 → 擊敗 2 隻訓練怪 | 學分 40、實戰經驗 |
-| course.world | 世界知識 | npc.teacher.history | 圖書館 | 4 分 | 讀 3 本書 → 5 題測驗 | 學分 20、Codex 1 |
+| course.magic_basics | 魔法基礎 | npc.teacher.magic | 教學樓 | 4 分 | 聽 3 句 → 看示範 → 打 3 靶 → 3 題測驗 | 學分 25、Codex 1、異能操作 |
+| course.elements | 元素理論 | npc.teacher.element | 教學樓  | 5 分 | 元素反應示範 → 配對 → 實作 | 學分 30、Codex 1、反應知識 |
+| course.combat | 戰鬥基礎 | npc.teacher.combat | 室外操場 | 5 分 | 閃避 3 次 → 格擋 1 次 → 5 連段 | 學分 30、Stamina 技巧 |
+| course.weapons | 武器操作 | npc.teacher.weapon | 室內操場 | 4 分 | 裝備 → 弱點攻擊 → 切換 | 學分 25、武器精通 |
+| course.world | 世界知識 | npc.teacher.history |  （教學大樓）| 4 分 | 讀 3 本書 → 5 題測驗 | 學分 20、Codex 1 |
 
-**解鎖順序**：魔法基礎 → 元素理論／戰鬥基礎 → 武器操作／實戰訓練 → 世界知識。世界知識不強制，但完成後開放圖書館深處。
+**解鎖順序**：魔法基礎 → 元素理論／戰鬥基礎 → 武器操作→ 世界知識。世界知識不強制，但完成後開放圖書館深處。
 
 ## 3. 課堂 Runtime
 
