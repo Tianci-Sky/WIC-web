@@ -73,13 +73,11 @@ CombatService:ApplyStatus(target, statusId, stacks, duration): ()
 
 | 屬性 | 基礎 | 成長 | 說明 |
 |---|---|---|---|
-| HP | 100 | +8/level | 死亡後 5 秒在最近安全點重生 |
+| HP | 100 | 固定值 | 死亡後 5 秒在最近安全點重生 |
 | Energy | 100 | +2/level | 技能消耗；+8/s；休息 +20/s |
 | Stamina | 100 | +1/level | 閃避、格擋、衝刺；+15/s |
 | Attack | 10 | +0.8/level | 影響技能與部分普攻 |
 | Defense | 10 | +0.6/level | 減傷公式 |
-| Crit Chance | 5% | 裝備 | 上限 50% |
-| Crit Damage | 150% | 裝備 | 上限 200% |
 | Move Speed | 16 studs/s | 裝備 | 衝刺 24（耗 Stamina） |
 
 **防禦減傷**：`100 / (100 + defense)`。Defense 10 → 約 9.1% 減傷；Defense 50 → 33.3%；Defense 100 → 50%。不做線性免傷。
