@@ -3,7 +3,7 @@
 > Wish Contract（WIC）原創 Roblox 企劃  
 > 平台：Roblox Studio / Luau  
 > 文件狀態：Phase 0（規劃與骨架規格）  
-> 最後更新：2026-11-28
+> 最後更新：2026-12-10
 
 ---
 
