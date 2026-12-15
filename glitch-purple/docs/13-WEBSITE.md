@@ -1,10 +1,12 @@
 # 13 — 官方網站與許願閘道
 
-> 狀態：Phase 0 規格定案；現有網站原始碼待取得｜擁有者：Sky｜最後更新：2026-11-28
+> 狀態：Phase 0 規格定案；現有網站原始碼已取得（`WIC-Website`）｜擁有者：Sky｜最後更新：2026-12-16
 
 ## 1. 現況稽核
 
-`https://wishcontract.dpdns.org` 目前有 11 個 URL：
+> 更新（2026-12-16）：原始碼已取得：GitHub `Tianci-Sky/WIC-Website`（本機 `wishcontract-website-v0.5`）；網站已陸續更新世界觀、團隊、新聞等內容。以下為 2026-11-28 的稽核基線。
+
+`https://wishcontract.dpdns.org` 在 2026-11-28 基線有 11 個 URL：
 
 | URL | 內容 | 狀態 |
 |---|---|---|
@@ -21,10 +23,10 @@
 | `/contact/` | 聯絡 | 上線 |
 
 **觀察**
-- 網站是繁體中文、品牌感強、設計完整；不應重做，除非原始碼拿不到。
+- 網站是繁體中文、品牌感強、設計完整；原始碼已取得，沿用現有框架與設計，不重做。
 - 世界觀頁刻意不寫未定案內容——**遊戲與網站都要遵守**。
 - 遊戲頁還沒有具體系統、截圖、Devlog、FAQ；這些是下一步。
-- 本機找不到網站原始碼；W0 先取得 repo／部署權限。
+- 原始碼已取得（`WIC-Website`）；W0 待辦只剩確認部署權限。
 
 ## 2. 網站的角色
 
@@ -42,12 +44,12 @@
 
 ## 3. 技術棧決策
 
-### 3.1 若現有 repo 可取得
+### 3.1 現有 repo（已取得：`WIC-Website`）
 - 保留現有框架與設計；新增頁面照現有 component／style。
 - 新增 `api.wishcontract.dpdns.org`（Cloudflare Worker 或同等），不把 API 放進靜態站。
 - 用 GitHub Action 做 preview／deploy；保留現有 DNS。
 
-### 3.2 若拿不到 repo
+### 3.2 若拿不到 repo（未採用，僅保留作 fallback）
 - 用 Astro（靜態）重建現有 11 頁，保留 URL、SEO、品牌資產；301 舊連結。
 - 設計 token 從現有網站抽取（顏色、字型、間距）；不要趁機改版。
 - 重建是 W0 的 fallback，不是首選。
@@ -55,7 +57,7 @@
 ### 3.3 建議架構
 
 ```text
-wishcontract.dpdns.org          Cloudflare Pages（靜態，現有或 Astro）
+wishcontract.dpdns.org          Cloudflare Pages（靜態，現有框架）
 api.wishcontract.dpdns.org      Cloudflare Worker（許願閘道、支援、公開 Codex）
   ├─ KV：快取、rate limit
   ├─ D1：許願審計（可選）、支援表單
@@ -222,7 +224,7 @@ data/public/codex.json
 
 | 階段 | 內容 | 產出 |
 |---|---|---|
-| W0 | 取得 repo／部署權限；稽核現站；決定保留或重建 | 可改站 |
+| W0 | 取得 repo（已於 2026-12-16 完成）／部署權限；稽核現站；決定保留或重建 | 可改站 |
 | W1 | 更新遊戲頁、FAQ、Support、Privacy、Terms | 可對外說明 |
 | W2 | Wish Gateway（Worker＋Secrets＋限流＋快取） | 遊戲可呼叫 |
 | W3 | 公開 Codex 同步、Devlog 流程、Press Kit | 內容自動化 |
@@ -240,8 +242,8 @@ data/public/codex.json
 
 ## 13. 待確認
 
-- [ ] 網站原始碼是否可取得？（W0 阻塞項）
+- [x] 網站原始碼是否可取得？已取得：<https://github.com/Tianci-Sky/WIC-Website>（2026-12-16）。
 - [ ] 是否保留現有主機或搬 Cloudflare？
 - [ ] 是否做 `/codex/` 公開頁（SEO 好，但要維護）？
 - [ ] 是否做 OAuth 連結（Phase W3）？
-- [ ] 網站是否要英文版（先繁中，英文随遊戲）？
+- [ ] 網站是否要英文版（先繁中，英文隨遊戲）？

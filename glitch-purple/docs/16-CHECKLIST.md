@@ -4,6 +4,8 @@
 >
 > 標記：[S] Season｜[K] Sky｜[共] 共同｜[AI] 可由 AI 起草但需人審  
 > 格式：`[Phase][Owner] 任務；驗收：...`
+>
+> 進度註記（2026-12-16）：工具鏈已安裝（Rokit／Rojo／Wally／StyLua／Selene／luau-lsp／Lune）且 `rojo build` 成功；文件 repo 已建立於 `WIC-web`；網站 repo 已取得（`WIC-Website`，部署權限待確認）。以下保留原始基線，完成項請在追蹤工具打勾。
 
 ## A. 使用方式
 

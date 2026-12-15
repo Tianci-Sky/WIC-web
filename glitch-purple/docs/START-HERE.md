@@ -1,7 +1,7 @@
 # 開始第一天：你要做什麼、在哪裏看
 
 > 狀態：Phase 0 → Phase 1 之間的執行入口  
-> 最後更新：2026-11-28  
+> 最後更新：2026-12-16  
 > 適用對象：Sky（技術）與 Season（美術／世界觀）
 
 ---
@@ -10,7 +10,7 @@
 
 | 你是誰 | 今天先做 | 在哪裏看 |
 |---|---|---|
-| **Sky** | ① 讀「A0 十件事」 ② 開 Roblox 帳號設定與 ID 驗證 ③ 建 Group／Experience ④ 裝工具鏈 ⑤ 建 GitHub repo | Word 版 [16-CHECKLIST.docx](16-CHECKLIST.docx) 的「A0」章節 |
+| **Sky** | ① 讀「A0 十件事」 ② 開 Roblox 帳號設定與 ID 驗證 ③ 建 Group／Experience ④ 裝工具鏈 ⑤ 確認 WIC-web（文件）／WIC-Website（網站）權限 | Word 版 [16-CHECKLIST.docx](16-CHECKLIST.docx) 的「A0」章節 |
 | **Season** | ① 讀美術方向與調色盤 ② 做 mood board ③ 寫世界觀 3 章 | [04-WORLD-ART.docx](04-WORLD-ART.docx) → [design/lore/world-bible-skeleton.md](../design/lore/world-bible-skeleton.md) |
 | **兩人一起** | ① 確認 15 個決策 ② 約每週五試玩 ③ 簽收益／IP 協議 | [17-TEAM-RISKS-DECISIONS.docx](17-TEAM-RISKS-DECISIONS.docx) 的「決策記錄」 |
 
@@ -20,7 +20,7 @@
 
 ### 入口 A：Word 文件（最適合閱讀與開會）
 
-位置：`C:\Users\Sky Tang\Documents\deepseek-harness\default-workspace\glitch-purple\docs\`
+位置：`glitch-purple\docs\`（本機專案資料夾內）
 
 按順序開：
 1. [00-INDEX.docx](00-INDEX.docx)：全貌、25 模組追蹤、名詞。
@@ -40,7 +40,7 @@
 
 | 看什麼 | 打開 |
 |---|---|
-| 普攻模式、武器、技能、經濟數字 | [design/balance/attack_styles.csv](../design/balance/attack_styles.csv) 等同資料夾 10 張 CSV |
+| 普攻模式、武器、技能、經濟數字 | [design/balance/attack_styles.csv](../design/balance/attack_styles.csv) 等同資料夾 11 張 CSV |
 | 每一條工作 | [backlog/backlog.csv](../backlog/backlog.csv)（140 條） |
 | 里程碑 | [backlog/milestones.md](../backlog/milestones.md) |
 | 世界觀骨架 | [design/lore/world-bible-skeleton.md](../design/lore/world-bible-skeleton.md) |
@@ -61,7 +61,7 @@
 ### 上午：帳號與地基
 
 1. **確認 15 個決策**  
-   打開 [17-TEAM-RISKS-DECISIONS.docx](17-TEAM-RISKS-DECISIONS.docx)，逐項在「決策記錄」寫下日期與批准人。目前可用預設值開始，先確認 D1（每週投入）、D2（1.0 範圍）、D4（商業化）、D6（網站 repo）。
+   打開 [17-TEAM-RISKS-DECISIONS.docx](17-TEAM-RISKS-DECISIONS.docx)，逐項在「決策記錄」寫下日期與批准人。目前可用預設值開始，先確認 D1（每週投入）、D2（1.0 範圍）、D4（商業化）、D9（分級）。
 
 2. **Roblox 帳號設定**  
    - 開 2FA、驗證 email。  
@@ -87,7 +87,7 @@
 Invoke-RestMethod https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.ps1 | Invoke-Expression
 
 # 2) 進專案資料夾
-cd "C:\Users\Sky Tang\Documents\deepseek-harness\default-workspace\glitch-purple"
+cd glitch-purple
 
 # 3) 安裝專案工具（rojo / wally / stylua / selene / luau-lsp / lune）
 rokit install
@@ -99,16 +99,15 @@ wally install
 rojo build default.project.json -o build/GlitchPurple.rbxlx
 ```
 
-6. **建 GitHub repo**  
-   - 把 `glitch-purple` push 上去；  
-   - 開 branch protection（main 需要 PR）；  
-   - 確認 CI 跑 `tools/validate_phase0.py` 成功。  
-   - 步驟與分支規則見 [09-PROJECT-STRUCTURE.docx](09-PROJECT-STRUCTURE.docx) 第 6 節。
+6. **文件 repo（已完成 push）**  
+   - 文件已 push 到 `WIC-web` 的 `glitch-purple/` 資料夾；  
+   - 之後改完文件：`python tools/md_to_docx.py` → `python tools/publish_wic_web.py "commit 訊息"`；  
+   - 分支規則見 [09-PROJECT-STRUCTURE.docx](09-PROJECT-STRUCTURE.docx) 第 6 節；main 保護與 CI 可在 WIC-web 設定。
 
-7. **網站 repo**  
-   - 找到 `wishcontract.dpdns.org` 的原始碼在哪個 repo／主機（目前本機沒有）；  
-   - 取得部署權限（Cloudflare／GitHub）；  
-   - 這是 W0 阻塞項，見 [13-WEBSITE.docx](13-WEBSITE.docx) 第 1 節。
+7. **網站 repo（已取得）**  
+   - 原始碼在 <https://github.com/Tianci-Sky/WIC-Website>（本機 `wishcontract-website-v0.5`）；  
+   - 還剩確認部署權限（Cloudflare／GitHub）；  
+   - 見 [13-WEBSITE.docx](13-WEBSITE.docx) 第 1 節。
 
 ### 晚上：10 個 UI wireframe
 
@@ -126,7 +125,7 @@ rojo build default.project.json -o build/GlitchPurple.rbxlx
 4. **世界觀 3 章**：打開 [design/lore/world-bible-skeleton.md](../design/lore/world-bible-skeleton.md)，先寫「魔法本質」「學院歷史」「學院的象徵」。  
    - 只寫 draft；`[待確認]` 不用急着填。  
    - 不要發明地名／人名到處用；先在工作稿裡試。  
-5. **60+ 件資產清單**：[docs/16-CHECKLIST.docx](16-CHECKLIST.docx) B 章「核心 3D 資產清單」；每件標優先級與 owner。  
+5. **60+ 件資產清單**：[16-CHECKLIST.docx](16-CHECKLIST.docx) B 章「核心 3D 資產清單」；每件標優先級與 owner。  
 6. **校園 blockout**（等 Sky 建好 place 後）：按 [04-WORLD-ART.docx](04-WORLD-ART.docx) 第 3 節的校園各區規格，用 Part 拉灰色盒子。
 
 ---
@@ -134,10 +133,10 @@ rojo build default.project.json -o build/GlitchPurple.rbxlx
 ## 6. 第一週結束時應該有的東西
 
 - [ ] Group／Experience／Team Create 可同步。
-- [ ] 工具鏈安裝完成，`rojo build` 成功。
+- [x] 工具鏈安裝完成，`rojo build` 成功。
 - [ ] GitHub repo 有 CI，PR 會跑。
 - [ ] 15 個決策有記錄（至少 D1、D2、D4、D6）。
-- [ ] 網站 repo 找到或決定重建。
+- [x] 網站 repo 已找到（`WIC-Website`）。
 - [ ] 20 張 mood board＋調色盤定案。
 - [ ] 世界觀 3 章 draft。
 - [ ] 10 個 UI wireframe。

@@ -8,9 +8,9 @@
 glitch-purple/
 ├─ .github/
 │  └─ workflows/ci.yml
-├─ docs/                     # 00–18 文件
+├─ docs/                     # 00–18 文件＋START-HERE、總規劃書、財政架構（md＋docx）
 ├─ design/
-│  ├─ balance/               # 10 張數值 CSV
+│  ├─ balance/               # 11 張數值 CSV
 │  ├─ flows/                 # Mermaid
 │  └─ lore/                  # 世界觀（Season 主筆）
 ├─ backlog/

@@ -124,7 +124,7 @@ P0 文件 ─→ P1 工具鏈／Bootstrap ─→ P2 blockout ─→ P3 戰鬥 �
 |---|---|---|
 | 美術延誤 | P2／P8 卡住 | blockout 先行、資產包、外包 |
 | 考試／學業 | 連續數週停擺 | 里程碑而非日期；buffer |
-| 網站 repo 拿不到 | W2 延誤 | W0 先解決；fallback Astro |
+| 網站部署權限未確認（repo 已取得） | W2 延誤 | 先確認 Cloudflare 權限；fallback Astro 備用 |
 | AI 成本／審核 | P6 延誤 | 本地匹配為主，AI 可延後 |
 | 範圍蔓延 | 永遠上不了線 | 削減順序、G3 go/no-go |
 | 效能問題 | 手機玩家進不來 | 每 Phase 量測、預算 |

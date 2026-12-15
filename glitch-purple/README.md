@@ -3,7 +3,7 @@
 > Wish Contract（WIC）原創 Roblox 企劃  
 > 平台：Roblox Studio / Luau  
 > 文件狀態：Phase 0（規劃與骨架規格）  
-> 最後更新：2026-12-13
+> 最後更新：2026-12-16
 
 ---
 
@@ -31,6 +31,7 @@ Phase 1 起才會建立 Bootstrap、角色控制、鏡頭、輸入、Data 骨架
 | 我要接網站 | `docs/13-WEBSITE.md` → `website/api/openapi.yaml` |
 | 我要調戰鬥數值 | `docs/02-COMBAT.md` → `design/balance/*.csv` |
 | 我要管進度與風險 | `docs/15-ROADMAP.md` → `docs/17-TEAM-RISKS-DECISIONS.md` |
+| 我要看完整總規劃或財政分配 | `docs/GlitchPurple-完整遊戲開發計劃-v2.0.md` → `docs/WIC-財政架構-v1.0.md` |
 
 ---
 
@@ -38,12 +39,12 @@ Phase 1 起才會建立 Bootstrap、角色控制、鏡頭、輸入、Data 骨架
 
 ```text
 glitch-purple/
-├─ docs/                  # 00–18 規格文件
+├─ docs/                  # 00–18 規格、START-HERE、完整總規劃書、財政架構（md＋docx）
 ├─ design/
-│  ├─ balance/            # 10 張平衡 CSV（單一數值來源）
+│  ├─ balance/            # 11 張平衡 CSV（單一數值來源）
 │  ├─ flows/              # Mermaid 流程圖
 │  └─ lore/               # 世界觀骨架（全部待 Season 定案）
-├─ backlog/               # 120+ 條 backlog 與里程碑
+├─ backlog/               # 140 條 backlog 與里程碑
 ├─ src/                   # Phase 1 起放 Luau 程式（目前只有 .gitkeep）
 ├─ tests/                 # Phase 1 起放單元／整合測試
 ├─ tools/                 # 驗證與資料匯出腳本
@@ -69,8 +70,8 @@ v1.1 的目錄是「Studio 裡的樣子」；實際開發要用 Rojo 把 `src/` 
 | Phase 0 文件 | 完成（見 `docs/00-INDEX.md` 狀態表） |
 | 平衡 CSV | 完成第一版，Phase 1 起用 `tools/validate_phase0.py` 驗證 |
 | 專案骨架 | 設定檔與資料夾完成；尚無遊戲程式 |
-| 網站規格 | 完成 IA／API／同步／安全規格；尚未改動線上網站 |
-| 工具鏈 | 尚未安裝（Rojo／Rokit／Wally／StyLua／Selene／luau-lsp） |
+| 網站規格 | 完成 IA／API／同步／安全規格；線上網站已上線並持續更新（原始碼：GitHub `WIC-Website`） |
+| 工具鏈 | 已安裝（Rokit／Rojo／Wally／StyLua／Selene／luau-lsp／Lune）；`rojo build` 骨架已可產出 |
 | Roblox 體驗 | 尚未建立 Group／Experience |
 
 ---
@@ -92,7 +93,7 @@ rojo sourcemap default.project.json -o sourcemap.json
 rojo build default.project.json -o build/GlitchPurple.rbxlx
 ```
 
-> Phase 0 尚未驗證上述指令；Phase 1 第一件事就是把它們跑通並修正版本。
+> 工具鏈已安裝並可執行 `rojo build`（目前只有骨架）；Phase 1 起用同一流程建置與測試。
 
 ---
 
@@ -110,7 +111,8 @@ rojo build default.project.json -o build/GlitchPurple.rbxlx
 
 - 文件 repo：<https://github.com/Tianci-Sky/WIC-web>（文件放在 `glitch-purple/` 資料夾）
 - 網站 repo：<https://github.com/Tianci-Sky/WIC-Website>（public，含 `out/` 靜態輸出）
-- **每次更新文件後**：重新產生對應 `.docx`（`python tools/md_to_docx.py` 或呼叫 `md_to_docx.convert()`）→ 同步 `glitch-purple/` 到 WIC-web → `git add -A` → `git commit` → `git push`。
+- 本機只保留這一個 `glitch-purple/` 資料夾（唯一工作副本）。
+- **每次更新文件後**：重新產生對應 `.docx`（`python tools/md_to_docx.py`）→ 執行 `python tools/publish_wic_web.py "commit 訊息"`（自動把本資料夾同步到 WIC-web 的 `glitch-purple/`、commit、push）。
 - **每次更新網站後**：`npm run build` → 同步到網站 repo → commit / push → 部署 Cloudflare。
 
 ---

@@ -1,15 +1,16 @@
 # 網站規格 — wishcontract.dpdns.org
 
-> 狀態：Phase 0 規格；現有網站原始碼待取得  
-> 擁有者：Sky Tianci｜最後更新：2026-11-28
+> 狀態：Phase 0 規格；現有網站原始碼已取得（`WIC-Website`）  
+> 擁有者：Sky Tianci｜最後更新：2026-12-16
 
 ## 1. 現況
 
 - 線上網站：<https://wishcontract.dpdns.org>
-- 11 個 URL：首頁、About、Games、Glitch Purple、World、Creative、News（3 篇）、Contact。
-- 繁體中文、品牌完整、設計已上線；**不要無故重做**。
-- 遊戲頁仍是 concept；世界觀頁明確說「未定案」。
-- 本機找不到網站原始碼；W0 第一件事是取得 repo／部署權限。
+- 原始碼：<https://github.com/Tianci-Sky/WIC-Website>（本機 `wishcontract-website-v0.5`，含 `out/` 靜態輸出）。
+- 2026-11-28 基線有 11 個 URL：首頁、About、Games、Glitch Purple、World、Creative、News（3 篇）、Contact；其後已陸續新增世界觀、團隊、新聞等內容。
+- 繁體中文、品牌完整、設計已上線；**不要無故重做**，沿用現有框架與設計。
+- 遊戲頁仍是 concept；世界觀頁已更新為定案方向（未定案仍留白）。
+- 網站 repo 已取得；W0 只剩確認部署權限。
 
 ## 2. 目標架構
 
@@ -19,15 +20,15 @@ api.wishcontract.dpdns.org       許願閘道／公開 Codex／支援 API（Work
 ```
 
 - 靜態站保留現有主機（Cloudflare Pages／現有主機）；API 用獨立子網域。
-- 若現有 repo 可取得：沿用框架與設計，只加頁面。
-- 若拿不到：用 Astro 重建 11 頁，保留 URL 與視覺，301 舊連結；這是 fallback，不是首選。
+- 現有 repo 已取得：沿用框架與設計，只加頁面。
+- 若日後拿不到 repo：用 Astro 重建 11 頁，保留 URL 與視覺，301 舊連結（未採用，僅作 fallback）。
 - 不在前端放任何 Secret；LLM key 只放 Worker。
 
 ## 3. 技術決策
 
 | 項目 | 決定 | 備註 |
 |---|---|---|
-| 靜態站 | 現有框架（待稽核）或 Astro | 不重做設計 |
+| 靜態站 | 現有框架（`WIC-Website`） | 不重做設計 |
 | API | Cloudflare Worker（或同等 serverless） | 獨立子網域 |
 | 快取／限流 | KV | 文字 hash → 結果 |
 | 審計／支援 | D1（可選） | 30 天保留 |
@@ -82,7 +83,7 @@ api.wishcontract.dpdns.org       許願閘道／公開 Codex／支援 API（Work
 
 | 階段 | 工作 | 完成 |
 |---|---|---|
-| W0 | 取得 repo／部署權限；稽核框架、主機、DNS | 可改站 |
+| W0 | 取得 repo（已完成）；確認部署權限；稽核框架、主機、DNS | 可改站 |
 | W1 | 遊戲頁、FAQ、Support、Privacy、Terms | 可對外說明 |
 | W2 | Worker、Secrets、限流、快取、健康檢查 | 遊戲可呼叫 |
 | W3 | 公開 Codex、Devlog 流程、Press Kit | 內容自動化 |
@@ -100,7 +101,7 @@ api.wishcontract.dpdns.org       許願閘道／公開 Codex／支援 API（Work
 
 ## 9. 待確認
 
-- [ ] 網站原始碼是否可取得？
+- [x] 網站原始碼是否可取得？已取得：<https://github.com/Tianci-Sky/WIC-Website>。
 - [ ] 主機是 Cloudflare 還是其他？
 - [ ] 是否做 `/codex/` 公開頁？
 - [ ] 是否做 OAuth 連結？

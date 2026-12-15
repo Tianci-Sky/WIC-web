@@ -1,10 +1,10 @@
 # 00 — 總索引與模組追蹤矩陣
 
-> 狀態：Phase 0 完成｜擁有者：共同｜最後更新：2026-11-28
+> 狀態：Phase 0 完成｜擁有者：共同｜最後更新：2026-12-16
 
 ## 1. 這份文件的作用
 
-- 讓你知道 **19 份文件分別解決什麼問題**、先讀哪份。
+- 讓你知道 **19 份主文件（00–18）＋ START-HERE、完整總規劃書、財政架構**分別解決什麼問題、先讀哪份。
 - 把 v1.1 的 **25 個模組**一一對到領域、服務、文件，沒有漏掉。
 - 提供名詞表與 Phase 0 驗收方式。
 - 不是遊戲設計的替代品；細節在對應文件。
@@ -14,7 +14,8 @@
 | 類別 | 數量 | 位置 |
 |---|---|---|
 | 主文件 | 19 份（00–18） | `docs/` |
-| 平衡資料 | 10 張 CSV | `design/balance/` |
+| 入口與延伸文件 | START-HERE、完整總規劃書 v2.0、財政架構 v1.0（各有 md＋docx） | `docs/` |
+| 平衡資料 | 11 張 CSV | `design/balance/` |
 | 流程圖 | 6 張 Mermaid | `design/flows/` |
 | 世界觀骨架 | 12 章 | `design/lore/world-bible-skeleton.md` |
 | Backlog | 140 條 | `backlog/backlog.csv` |
@@ -34,6 +35,7 @@
 | 網站 | 13 → `website/README.md` → `website/api/openapi.yaml` |
 | 平衡 | 02 → 06 → `design/balance/*.csv` |
 | 專案管理 | 15 → 16 → 17 → `backlog/` |
+| 完整總規劃／財政分配 | `GlitchPurple-完整遊戲開發計劃-v2.0.md` → `WIC-財政架構-v1.0.md` |
 
 ## 4. 文件狀態
 
@@ -58,6 +60,9 @@
 | `16-CHECKLIST.md` | 280+ 項工作，owner／phase／驗收 | 完成 |
 | `17-TEAM-RISKS-DECISIONS.md` | RACI、風險、15 決策、假設 | 完成 |
 | `18-CONVENTIONS.md` | Luau 風格、命名、Git、DoD | 完成 |
+| `START-HERE.md` | 第一天上手入口（Word／Markdown／資料表三種入口） | 完成 |
+| `GlitchPurple-完整遊戲開發計劃-v2.0.md` | 完整總規劃書 v2.0（含 §12.4 財政架構摘要） | 完成 |
+| `WIC-財政架構-v1.0.md` | 淨收入分配、公費、風險基金、組員池 | 已定案（2026-12-15） |
 
 ## 5. 25 模組追蹤矩陣
 
@@ -135,8 +140,8 @@ python tools/validate_phase0.py
 ```
 
 檢查：
-- 19 份文件存在、非空。
-- 10 張 CSV 欄位、ID 唯一、交叉引用。
+- 19 份主文件存在、非空。
+- 11 張 CSV 欄位、ID 唯一、交叉引用。
 - 140 條 backlog、280+ checklist、6 張流程圖。
 - JSON 設定可解析；OpenAPI 有主要端點。
 - Markdown 相對連結可解析。
@@ -153,7 +158,7 @@ python tools/validate_phase0.py
 
 ## 10. 待確認（會影響 Phase 1）
 
-- [3-10] 每週投入時數（D1）。
-- [ ] 網站 repo 是否可取得（D6）。
+- [ ] 每週投入時數（D1；目前假設各 10–20 小時）。
+- [x] 網站 repo 已取得（D6）：<https://github.com/Tianci-Sky/WIC-Website>（本機 `wishcontract-website-v0.5`）。
 - [ ] 是否支援 Console（影響 UI／測試）。
-- [ 是] 是否接受目前 13+／Mild 方向（D9）。
+- [ ] 是否接受目前 13+／Mild 方向（D9）。
