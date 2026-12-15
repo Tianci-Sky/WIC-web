@@ -1,6 +1,6 @@
 # 02 — 戰鬥設計：普攻、武器、異能三線
 
-> 狀態：Phase 0 定案（數值為第一版，Phase 3 試玩後調整）｜擁有者：Sky＋共同｜最後更新：2026-11-28
+> 狀態：Phase 0 定案（數值為第一版，Phase 3 試玩後調整）｜擁有者：Sky＋共同｜最後更新：2026-12-13
 
 ## 1. 目標與非目標
 
@@ -23,7 +23,7 @@
 玩家輸入
   │
   ├─ BasicAttackController ──→ BasicAttackService ──→ CombatService
-  │       （連段、動畫）          （模式、frame、解鎖）      （傷害、防禦、狀態）
+  │       （連段、動畫）          （模式、frame、解鎖）      （傷害、防禦、疼痛）
   │
   ├─ WeaponController ──────→ WeaponService ───────→ CombatService
   │       （裝備、切換）          （數值、被動、相容性）
@@ -39,7 +39,7 @@
 | Basic Attack | 連段順序、動畫、命中窗口、距離、擊退、空中／蓄力、重擊 | 武器數值、異能技能、傷害公式 |
 | Weapon | 攻擊力、速度、防禦、被動、外觀、升級、與模式的相容性 | 連段動作、技能效果 |
 | Ability | 異能資料、4 技能、冷卻、能量、元素、施法流程 | 普攻連段 |
-| Combat | 傷害公式、防禦、格擋／閃避、狀態、反應、PvP 規則、死亡 | 各線的內容資料 |
+| Combat | 傷害公式、防禦、格擋／閃避、疼痛、PvP 規則、死亡 | 各線的內容資料 |
 
 ### 2.2 對外介面（Phase 1 實作）
 
@@ -60,21 +60,22 @@ AbilityService:Cast(player, slot, aim): boolean
 
 -- CombatService
 CombatService:ResolveHit(attacker, target, hitData): DamageResult
-CombatService:ApplyStatus(target, statusId, stacks, duration): ()
+CombatService:GetPain(player): PainState
+CombatService:ConsumePainkiller(player): boolean
 ```
 
 **硬規則**
 1. 同一時間只裝備一種普攻模式；切換只能在非戰鬥狀態（5 秒未受傷／未攻擊）或安全區。
 2. 武器必須與模式相容；徒手可用拳套或不用武器；弓需要弓；法杖需要法杖。
 3. 異能 4 格，與普攻分開；施法有 0.3 秒全域冷卻；受擊硬直中不能施法。
-4. 所有傷害、治療、護盾、狀態都由伺服器計算；客戶端只做預測動畫與特效。
+4. 所有傷害、治療、護盾、疼痛都由伺服器計算；客戶端只做預測動畫與特效。
 5. 任何一線的資料修改都要通過 `DefinitionValidator`（Phase 1）。
 
 ## 3. 資源與屬性
 
 | 屬性 | 基礎 | 成長 | 說明 |
 |---|---|---|---|
-| HP | 100 | 固定值 | 死亡後 5 秒在學校宿舍重生/特定區域（如競技場）的重生點 |
+| HP | 100 | 固定值 | 死亡後 5 秒在最近安全點重生（如大門廣場；競技場死亡則在競技場重生點） |
 | Energy | 100 | +2/level | 技能消耗；+8/s；休息 +20/s |
 | Stamina | 100 | +1/level | 閃避、格擋、衝刺；+15/s |
 | Attack | 10 | +0.8/level | 影響技能與部分普攻 |
@@ -83,7 +84,7 @@ CombatService:ApplyStatus(target, statusId, stacks, duration): ()
 
 **防禦減傷**：`100 / (100 + defense)`。Defense 10 → 約 9.1% 減傷；Defense 50 → 33.3%；Defense 100 → 50%。不做線性免傷。
 
-## 4. 傷害公式（未修改）
+## 4. 傷害公式
 
 ```lua
 -- 普攻
@@ -94,18 +95,16 @@ attackPower = 10 + weapon.power * skill.weaponScale + (level - 1) * 0.8
 raw         = skill.base + attackPower * skill.scaling
 damage      = raw
             * (100 / (100 + defense))
-            * reactionMultiplier
             * (1 + masteryRank * 0.01)
             * math.clamp(0.95 + rng:NextNumber() * 0.10, 0.95, 1.05)
             * pvpScale
 ```
 
-- `reactionMultiplier`：一般 1.0；觸發反應 1.2–1.5；抗性 0.8。
 - `masteryRank`：F=0、E=1、D=2、C=3、B=4、A=5、S=6；每級 +1% 傷害。
 - `pvpScale`：PvE 1.0；PvP 0.45；治療 0.6。
 - `weaponScale` 是每個 style／skill 的程式調校常數；Phase 0 的 CSV 只列 review 用數值，Phase 3 在 `definitions` 補齊。
-- 暴擊：`damage * 1.5`，只作用於直接傷害，不作用於 DoT。
 - **範例**：Lv1、練習長劍（power 8）、單手劍、Defense 10、潮刃（base 6、scaling 0.9）→ attackPower = 18；raw = 6 + 16.2 = 22.2；damage ≈ 20.2。
+- **疼痛結算**：實際扣血後立即計算疼痛值，規則見 §7.1；疼痛與 Poise 各自獨立結算。
 
 ## 5. 普攻模式與 Frame Data
 
@@ -165,14 +164,122 @@ damage      = raw
 
 ## 7. 防禦：格擋、招架、閃避
 
-| 動作 | 消耗 | 效果 | 冷卻 | 備註 |
-|---|---|---|---|---|
-| 格擋 | 10 Stamina/s | 正面 120° 減傷 60% | 無 | 移動 -40%；破防後 1 秒硬直 |
-| 招架 | 格擋中按下 | 0.2 秒窗口內受擊 → 反擊硬直 1.2 秒 | 8s | 只對近戰；Boss 有抗性 |
-| 閃避 | 25 Stamina | 0.35 秒無敵幀、位移 12 studs | 2.5s | 方向輸入；空中一次 |
-| 翻滾 | 20 Stamina | 解除緩速 | 3s | 不做無敵 |
+| 動作 | 消耗 | 效果 | 疼痛 | 冷卻 | 備註 |
+|---|---|---|---|---|---|
+| 格擋 | 10 Stamina/s | 正面 120° 減傷 60% | 吸收疼痛 ×0.5 | 無 | 移動 -40%；破防後 1 秒硬直、+15 疼痛 |
+| 招架 | 格擋中按下 | 0.2 秒窗口內受擊 → 反擊硬直 1.2 秒 | ×0（完全不累積） | 8s | 只對近戰；Boss 有抗性 |
+| 閃避 | 25 Stamina | 0.35 秒無敵幀、位移 12 studs | 無（無敵不扣 HP） | 2.5s | 方向輸入；空中一次 |
+| 翻滾 | 20 Stamina | 解除緩速 | 無 | 3s | 不做無敵 |
 
 **Poise**：100；輕擊 -10、重擊 -30、Boss 大招 -60；歸零 → 硬直 1 秒、受傷 +20%。Poise 5 秒未受擊開始回復。
+
+### 7.1 疼痛值（Pain）
+
+這是一條**累積型控制資源**，不是狀態效果（本遊戲不做狀態與元素反應）。它補上「越打越危險、需要主動處理」的壓力：Poise 是短打斷，疼痛值是必須管理的長期資源。兩者各自獨立計算，同一次受擊會同時增加，但同時觸發時**劇痛僵直優先**，Poise 硬直被吞掉，不疊控。
+
+所有常數在 `design/balance/pain.csv`，Phase 3 只調數值、不改機制。
+
+#### 7.1.1 定位對照
+
+| 系統 | 性質 | 觸發 | 時間 | 解除方式 | 回復 |
+|---|---|---|---|---|---|
+| Poise | 打斷動作 | 輕擊 -10／重擊 -30 | 1 秒硬直、受傷 +20% | 自動 | 5 秒沒被打就回 |
+| 疼痛值 | 累積控制資源 | 實際扣 HP 就累積 | 滿 100 → 3 秒完全不能動 | 止痛藥／自動結束 | 3 秒後 -10/秒 |
+
+#### 7.1.2 疼痛來源與計算
+
+疼痛只在**實際扣除 HP** 時產生；被格擋吸收掉的部分不算。公式接在 §4 的 damage 之後，由 `CombatService` 在同一個權威路徑結算：
+
+```lua
+-- 接在 §4 damage 之後
+actualDamage = math.min(target.HP, damage)   -- 實際扣血量
+painGain = actualDamage * pain.perDamage * contextScale
+target.Pain = math.clamp(target.Pain + painGain, 0, pain.maxPain)
+
+if target.Pain >= pain.maxPain then
+    CombatService:EnterPainStagger(target, pain.staggerDuration)
+end
+```
+
+`contextScale` 依情境：
+
+| 情境 | 係數 | 說明 |
+|---|---|---|
+| PvE 一般 | 0.5 | 只累積一半，避免新手被疼痛鎖死 |
+| PvE 格擋成功 | 0.5 × 0.5 | 在 60% 減傷之上再减半 |
+| PvE 招架成功 | 0 | 技術獎勵，完全不累積 |
+| PvP 一般 | 1.0 | 全額；PvP 傷害本身已 ×0.45 |
+| PvP 格擋成功 | 1.0 × 0.5 | — |
+| 破防 | 額外 +15 | 不論 PvE／PvP 都再加 |
+| 無敵幀／閃避成功／訓練假人 | 0 | 沒扣 HP 就沒疼痛 |
+
+> **平衡備註**：PvP 一擊的原始傷害不可能到 100（已有 ×0.45 與減傷），上表用「100 原始傷害」只是極端示例。以 Lv1 練習長劍（Power 8）單發約 20 傷害為例，PvP 疼痛約 9（×0.45），約需 11 次命中才會滿 100——比早期估算寬鬆。若試玩覺得太快，第一個要調的是 `pain.pvp_scale`（1.0 → 0.7），不是機制。
+
+#### 7.1.3 劇痛僵直（3 秒）
+
+> **用語提醒**：疼痛值滿 = **僵直 3 秒**（短暫不能行動），**不是暈倒、不是昏迷**，不要做成倒地動畫或長時間失去意識。
+
+- **完全不能**：移動、普攻、技能、格擋、招架、閃避、翻滾、切換武器。
+- **唯一例外**：可以使用止痛藥，這是解除效果的唯一主動入口。
+- **仍然可以被打**：HP 照扣，但僵直期間**不累積疼痛**（已經在付代價），且結束時疼痛歸零 + 1 秒免疫，避免被輕擊無限連鎖。
+- **不疊 Poise**：僵直期間 Poise 不受影響，也不會被再次打斷。
+- **自然回落**：最後一次受傷 3 秒後 -10/秒，約 10 秒清空，保留拉開距離喘息的空間。
+- **死亡／重生**：疼痛值與僵直立即清零。
+- **表現**：畫面邊緣暗角 + 心跳音加倍 + 手掣震動（可在設定關閉）；用「疼痛」不用「流血」，維持 13+／Mild 分級。
+
+#### 7.1.4 止痛藥
+
+止痛藥以**顆**為消耗單位，**一瓶 = 3 顆**。有兩種用途，共用同一套 1.5 秒讀條、6 秒成功冷卻：
+
+| 用途 | 時機 | 消耗 | 效果 |
+|---|---|---|---|
+| 預防性減痛 | 疼痛 **未滿 100** | 1／2／3 顆（可選） | 當前疼痛值即時削減 25%／50%／75%（每顆 25%，上限 75%），不完全歸零 |
+| 僵直解除 | 疼痛 **已滿、劇痛僵直中** | 1 顆 | 疼痛歸零、僵直立即解除、2 秒疼痛免疫 |
+
+| 項目 | 設計 |
+|---|---|
+| ID | `item.painkiller`／止痛藥（顆） |
+| 使用方式 | 按快捷鍵選擇吃 1–3 顆（手機長按選擇／PC 數字鍵），1.5 秒讀條（channel） |
+| 中斷條件 | 讀條期間受到任何 HP 傷害（連擦傷也算）、被 Poise 硬直、或玩家主動閃避取消 |
+| 中斷結果 | **已選顆數消耗且不退還**、疼痛不變（若僵直中則僵直繼續）、2 秒內不能再吃 |
+| 成功後冷卻 | 6 秒（兩種用途共用） |
+| 攜帶上限 | 3 瓶（= 9 顆）；快捷欄一屏顯示 3 顆 |
+| 取得與價格 | 瓶裝 60 金（3 顆）；散裝 25 金/顆——散買 3 顆要 75 金，比瓶裝貴，鼓勵買瓶裝；醫務員每日 1 瓶（3 顆）免費 |
+
+> **設計意圖**：未滿時吃是「預防投資」——花錢換疼痛條下降，但要承擔 1.5 秒讀條被打斷、不退顆的風險；滿了再吃則退化為「止血」，只能解僵直。玩家要權衡「現在吃省一點」還是「留到僵直時救命」。
+
+**PvP 心理戰**：你想在僵直中吃藥，對手會盯著讀條補一刀逼你浪費顆數；未滿時吃藥也會被對手抓住讀條窗口。也可以假装吃藥騙對方交技能。這讓止痛藥不只是消耗品，而是可讀、可反制的動作。
+
+#### 7.1.5 資料結構與 Remote
+
+疼痛是**戰鬥狀態**，不進 Profile 存檔（重生即清）：
+
+```lua
+type PainConfig = {
+  maxPain: number, perDamage: number,
+  pveScale: number, pvpScale: number,
+  blockScale: number, parryScale: number,
+  guardBreakBonus: number,
+  decayDelay: number, decayRate: number,
+  staggerDuration: number, staggerImmunity: number,
+  consumeTime: number, consumeCooldown: number,
+  reliefPerPill: number,   -- 0.25（每顆削減 25%）
+  reliefMaxPills: number,  -- 3（上限 75%）
+}
+
+type PainState = {
+  value: number,            -- 0..100
+  staggerUntil: number?,    -- server timestamp
+  immuneUntil: number?,
+  consumeUntil: number?,    -- 讀條中
+  lastPainTime: number,
+  pills: number,            -- 0..9（3 瓶 × 3 顆）
+}
+```
+
+- Server → Client：`Pain_State(value)`、`Pain_StaggerStart(duration)`、`Pain_StaggerEnd`、`Pain_Consume(channel, duration)`、`Pain_ConsumeResult(success | interrupted)`
+- Server → Client 另加：`Pain_ReliefResult(pills, reduction)`（未滿減痛的結算結果）
+- Client → Server：`Pain_ConsumeRequest(pills)`（攜帶 `pills`＝1..3；伺服器驗證顆數、冷卻與狀態；客戶端不能自己清疼痛或改減少量）
 
 ## 8. 狀態與元素反應
 
@@ -223,7 +330,7 @@ type SkillDef = {
 
 - 施法時間 0.2–0.8 秒；不能被打斷
 - 全域冷卻 0.3 秒；大招有 2-3 秒施法前搖。
-- 技能升級：v1、v2；上限 2 級；只提升大量特效及美術，數值只在boss身上增加5%。材料來自課程／Boss。
+- 技能升級：1–10 級（沿用 `06-PROGRESSION-ECONOMY.md`／`07-DATA-PERSISTENCE.md` 的既定設定）；每級 +5% 基礎傷害；材料「精通碎片」來自課程／Boss／重複異能。特效與美術随等级提升（原始 v1/v2 構想已合併至此）。
 
 ### 9.3 首發三套異能
 
@@ -234,7 +341,7 @@ type SkillDef = {
 ### 9.4 許願與異能
 
 - 玩家輸入 ≤60 字；系統匹配元素／距離／角色／氣質／視覺，給 1 個異能。
-- 每 24 小時可許願 1 次；重抽道具只能遊戲內取得。
+- 每 24 小時可許願 1 次；完成每日任務可重抽並刷新所有效果。
 - 重複異能 → 轉為該異能精通碎片；不抽取付費隨機。
 - 詳細流程見 `05-WISH-AI.md`。
 
@@ -248,7 +355,7 @@ type SkillDef = {
 | weapon.gauntlets | 格鬥拳套 | Common | unarmed | 6 | 1.10 | 3 | 連段末擊 +10% | 徒手考核 | ✅ |
 | weapon.moonlit_blade | 月輝長劍 | Epic | one_hand | 18 | 1.05 | 3 | 夜間 +8% 傷害 | Boss／抽取 | ✅ |
 | weapon.rift_staff | 裂隙法杖 | Epic | staff | 16 | 1.00 | 2 | 技能命中 10% 回復 5 能量 | Boss／抽取 | ✅ |
-| weapon.duelist_daggers | 決鬥者雙匕 | Rare | dual | 10 | 1.15 | 0 | 流血 | Phase 8 | Phase 8 |
+| weapon.duelist_daggers | 決鬥者雙匕 | Rare | dual | 10 | 1.15 | 0 | 疼痛 | Phase 8 | Phase 8 |
 | weapon.apprentice_halberd | 見習長柄 | Rare | polearm | 12 | 0.90 | 4 | 範圍 +1 | Phase 8 | Phase 8 |
 
 - 升級 +0～+10：每級 +4% Power、+1 Defense；消耗金幣＋材料；不隨機。
@@ -257,8 +364,8 @@ type SkillDef = {
 
 ## 11. PvP 規則（Phase 7）
 
-- 只在競技場及訓練場；雙方同意；校園可開 PvP。
-- 1v1／3v3；5 分鐘；等級分組 1–3、4–6、7–9、10–12。（幼小、高小、初中、高中）
+- 只在競技場；雙方同意。校園與訓練場是安全區，不開 PvP（見 `01-VISION-LOOP.md`／`04-WORLD-ART.md`）。
+- 1v1／3v3；5 分鐘；等級分組（以 1–50 級上限為前提）：1–10、11–20、21–30、31–40、41–50。
 - 傷害 ×0.45、治療 ×0.6；無消耗品；場外 Buff 失效。
 - 禁用：Boss 掉落特殊效果、活動限定增益。
 - 獎勵：競技點＋外觀；每日上限，避免刷分。
@@ -273,7 +380,7 @@ type SkillDef = {
 - 每個 style／skill 有 `animId`、`vfxId`、`sfxId`；資料驅動，不寫死在程式。
 - 動畫 30 FPS；命中帧由 `HitWindow` 標記；伺服器不依賴動畫事件。
 - VFX 分三層：起手（0.2s）、命中、殘留；粒子上限 200／效果。
-- 音效分層：揮擊、命中、元素、暴擊、護盾破裂。
+- 音效分層：揮擊、命中、元素、護盾破裂。
 - 相機震動可在設定關閉；色盲模式替換元素顏色。
 
 ## 14. 平衡與遙測
@@ -292,15 +399,21 @@ type SkillDef = {
 
 - [ ] 兩種普攻模式可學、可裝備、可連段；切換限制正確。
 - [ ] 傷害只由伺服器計算；客戶端改不了數字。
-- [ ] 格擋、招架、閃避、Poise 都有可感知的回饋。
-- [ ] 水異能 4 技能可放、冷卻／能量正確、可打斷。
+- [ ] 格擋、招架、閃避都有可感知的回饋。
+- [ ] 疼痛值隨實際扣血累積；格擋 ×0.5、招架 ×0、PvE ×0.5 正確；無扣血不累積。
+- [ ] 疼痛滿 100 → 3 秒完全僵直；僵直中不能移動／攻擊／閃避，但可用止痛藥。
+- [ ] 止痛藥以顆計，1.5 秒讀條可被打斷；中斷消耗顆數且不退還，2 秒冷卻。
+- [ ] 未滿時吃 1／2／3 顆即時削減當前疼痛 25%／50%／75%（上限 75%）；已滿時吃 1 顆解除僵直並歸零。
+- [ ] 僵直中不累積疼痛、結束後清零 + 1 秒免疫；PvP 無法無限連鎖。
+- [ ] 自然回落 3 秒後 -10/秒；死亡／重生清零；客戶端改不了疼痛值。
+- [ ] 異能 4 技能可放、冷卻／能量正確、施法不可打斷。
 - [ ] 訓練假人與 1 隻訓練怪可被擊敗；死亡／重生正常。
 - [ ] 手機 30 FPS、PC 60 FPS；無 memory leak。
 - [ ] 外掛測試：改速度、改傷害、洗頻、重複命中都被拒。
 
 ## 16. 確認
 
-- [否 ] 是否要保留 Poise（增加深度，但增加 UI 與平衡成本）。
+- [是 ] 是否要保留 Poise（增加深度，但增加 UI 與平衡成本）。
 - [是 ] PvP 是否首發（目前 Phase 7；若砍，競技場也砍）。
 - [ 只在手機] 弓／法杖的瞄準輔助強度（手機需要，PC 可能覺得太自動）。
 - 此游戲暫時不加暴擊系統

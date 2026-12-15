@@ -5,8 +5,23 @@ flowchart TD
     D --> E{Server validation}
     E -- Fail --> F[Reject silently or error code]
     E -- Pass --> G[CombatService: hitbox + damage]
-    G --> H[Apply HP / status / knockback]
-    H --> I[Net: HitConfirmed]
+    G --> H[Apply HP / knockback]
+    H --> P{HP actually lost?}
+    P -- No --> I[Net: HitConfirmed]
+    P -- Yes --> Q[Pain += actualDamage * contextScale]
+    Q --> R{Pain >= 100?}
+    R -- No --> Y{Painkiller before full?}
+    Y -- Yes, 1/2/3 pills --> Z[1.5s channel -> Pain -= 25%/50%/75%]
+    Z -- Interrupted --> V2[Pills consumed, no refund, 2s cd]
+    Z -- Complete --> I
+    Y -- No --> I
+    R -- Yes --> S[Pain stagger 3s: no move / attack / dodge]
+    S --> T{Pain_ConsumeRequest?}
+    T -- Yes, valid --> U[1.5s channel]
+    U -- Hit during channel --> V[Interrupted: potion consumed, no refund, 2s cd]
+    U -- Complete --> W[Pain = 0, stagger ends, 2s immunity]
+    T -- No --> X[Wait 3s: Pain = 0, 1s immunity]
     I --> J[Client: damage numbers + SFX]
     H --> K[Telemetry]
     F --> K
+    S --> K

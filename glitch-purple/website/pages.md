@@ -23,6 +23,7 @@
 ### `/games/glitch-purple/features/`（P0）
 - 三線戰鬥：普攻／武器／異能，各一張卡。
 - 許願契約：流程圖／3 步。
+- 疼痛與止痛藥：受傷累積疼痛，滿值 3 秒僵直（不是暈倒）；未滿時吃止痛藥即時削減疼痛（每顆 25%，最多 75%），滿時吃 1 顆解僵直；讀條會被打斷且不退顆。
 - 學院生活：6 課程、圖書館、食堂。
 - Codex：世界知識。
 - 多人：Boss、競技場（標「計畫中」）。
@@ -88,8 +89,8 @@
 
 | 頁 | Title | Description |
 |---|---|---|
-| 遊戲頁 | Glitch Purple — 魔法學院開放世界 | 許願契約、三線戰鬥、學院生活；Wish Contract 原創企劃。 |
-| Features | 遊戲特色 — Glitch Purple | 普攻／武器／異能三線、學院課程、Codex。 |
+| 遊戲頁 | Glitch Purple — 魔法學院開放世界 | 許願契約、普攻／武器戰鬥、學院生活；Wish Contract 原創企劃。 |
+| Features | 遊戲特色 — Glitch Purple | 普攻／武器雙線、疼痛與止痛藥、學院課程、Codex；異能開發中。 |
 | FAQ | 常見問題 — Glitch Purple | 平台、費用、語言、開發進度。 |
 | Devlog | Devlog — Wish Contract | 開發紀錄。 |
 

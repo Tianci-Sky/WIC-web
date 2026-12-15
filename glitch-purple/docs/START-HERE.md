@@ -50,7 +50,7 @@
 
 ## 3. 玩家第一次進遊戲會看到什麼（先讀這段再動手）
 
-60 秒摘要：出生 → 訓練場 → 學徒手 → 打假人 → 許願 → 水異能 → 第一堂課 → 自由探索。
+60 秒摘要：出生 → 訓練場 → 學徒手 → 打假人 → 許願 → 異能框架（內容暫擱置） → 第一堂課 → 自由探索。
 
 完整流程與時間點見 [01-VISION-LOOP.docx](01-VISION-LOOP.docx) 第 5 節「首次 10 分鐘」。
 
@@ -121,13 +121,13 @@ rojo build default.project.json -o build/GlitchPurple.rbxlx
 ## 5. Season 的第一天（照順序做）
 
 1. **讀美術方向**：[04-WORLD-ART.docx](04-WORLD-ART.docx) 第 5 節「美術方向」與調色盤。  
-2. **20 張 mood board**：貴族魔法學院、月光、紫晶、故障點綴；收集參考圖，標註「要」與「不要」。  
-3. **調色盤定案**：目前 8 色（深紫／故障洋紅／月銀／黃銅／午夜藍／奧術青／玫瑰石英／虛空黑），可在 [04-WORLD-ART.docx](04-WORLD-ART.docx) 調整。  
-4. **世界觀 3 章**：打開 [design/lore/world-bible-skeleton.md](../design/lore/world-bible-skeleton.md)，先寫「魔法本質」「學院歷史」「紫晶與故障」。  
+2. **20 張 mood board**：貴族魔法學院、月光、中世紀奇幻；收集參考圖，標註「要」與「不要」。  
+3. **調色盤定案**：見 [04-WORLD-ART.docx](04-WORLD-ART.docx) 的調色盤，可依美術方向調整。  
+4. **世界觀 3 章**：打開 [design/lore/world-bible-skeleton.md](../design/lore/world-bible-skeleton.md)，先寫「魔法本質」「學院歷史」「學院的象徵」。  
    - 只寫 draft；`[待確認]` 不用急着填。  
    - 不要發明地名／人名到處用；先在工作稿裡試。  
 5. **60+ 件資產清單**：[docs/16-CHECKLIST.docx](16-CHECKLIST.docx) B 章「核心 3D 資產清單」；每件標優先級與 owner。  
-6. **校園 blockout**（等 Sky 建好 place 後）：按 [04-WORLD-ART.docx](04-WORLD-ART.docx) 第 3 節的 6 區規格，用 Part 拉灰色盒子。
+6. **校園 blockout**（等 Sky 建好 place 後）：按 [04-WORLD-ART.docx](04-WORLD-ART.docx) 第 3 節的校園各區規格，用 Part 拉灰色盒子。
 
 ---
 

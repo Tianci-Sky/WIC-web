@@ -41,9 +41,9 @@
 |---|---|---|
 | `00-INDEX.md` | 索引、25 模組追蹤、名詞 | 完成 |
 | `01-VISION-LOOP.md` | 定位、受眾、支柱、首次 10 分鐘、循環、KPI | 完成 |
-| `02-COMBAT.md` | 三線戰鬥、frame data、傷害、防禦、Boss、PvP | 完成 |
-| `03-ACADEMY-CODEX.md` | 6 課程、完整課堂腳本、考核、Codex、世界觀骨架 | 完成 |
-| `04-WORLD-ART.md` | 6 區座標、串流、美術方向、168 資產、預算 | 完成 |
+| `02-COMBAT.md` | 三線戰鬥框架、frame data、傷害、防禦、PvP（Boss 暫擱置） | 完成 |
+| `03-ACADEMY-CODEX.md` | 6 門課程、課堂腳本、考核、Codex、世界觀骨架 | 完成 |
+| `04-WORLD-ART.md` | 6 區座標、串流、美術方向、168 資產（含 UI 60＋行銷 13；核心 3D 95 件）、預算 | 完成 |
 | `05-WISH-AI.md` | 許願 UX、本地匹配、閘道、審核、隱私、失敗模式 | 完成 |
 | `06-PROGRESSION-ECONOMY.md` | 等級、精通、貨幣、商店、免費抽、商業化 | 完成 |
 | `07-DATA-PERSISTENCE.md` | Profile schema、存檔、遷移、備份、刪除 | 完成 |
@@ -126,7 +126,6 @@
 | 遠端事件（Remote） | 客戶端與伺服器之間的訊息 |
 | 伺服器權威 | 傷害、獎勵、價格、存檔由伺服器決定 |
 | 付費隨機（Paid Random） | 用 Robux／付費貨幣抽取隨機物品；首發不做 |
-| Glitch | 沒有意思、單純好玩 |
 | WIC | Wish Contract，工作室名稱 |
 
 ## 8. Phase 0 驗收
@@ -158,4 +157,3 @@ python tools/validate_phase0.py
 - [ ] 網站 repo 是否可取得（D6）。
 - [ ] 是否支援 Console（影響 UI／測試）。
 - [ 是] 是否接受目前 13+／Mild 方向（D9）。
-- [不做] 是否要把「Glitch」做成核心機制（目前不做）。

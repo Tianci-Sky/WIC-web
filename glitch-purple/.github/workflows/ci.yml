@@ -1,0 +1,57 @@
+name: phase0-validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Phase 0 docs, CSVs, JSON and links
+        run: python tools/validate_phase0.py
+
+      - name: Validate JSON, TOML and OpenAPI syntax
+        run: python tools/validate_syntax.py
+
+      - name: Check Traditional Chinese consistency
+        run: python tools/check_simplified.py
+
+      # Phase 1: uncomment after the toolchain and src/ code exist.
+      #
+      # - name: Install Rokit
+      #   run: |
+      #     curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+      #     echo "$HOME/.rokit/bin" >> $GITHUB_PATH
+      #
+      # - name: Install tools
+      #   run: rokit install
+      #
+      # - name: Install Wally packages
+      #   run: wally install
+      #
+      # - name: Format check
+      #   run: stylua --check src tests
+      #
+      # - name: Lint
+      #   run: selene src
+      #
+      # - name: Type check
+      #   run: |
+      #     rojo sourcemap default.project.json -o sourcemap.json
+      #     luau-lsp analyze --sourcemap=sourcemap.json src
+      #
+      # - name: Build place
+      #   run: rojo build default.project.json -o build/GlitchPurple.rbxlx
+      #
+      # - name: Unit tests (pure Luau)
+      #   run: lune run tests

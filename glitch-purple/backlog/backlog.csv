@@ -103,7 +103,7 @@ GP-101,音訊,8 首音樂,Shared,P8,10,GP-075,可循環
 GP-102,音訊,30 必要 SFX,Shared,P8,5,GP-075,有 manifest
 GP-103,音訊,AudioController,Sky,P8,3,GP-101,2D 與 3D
 GP-104,音訊,音量與動態音樂,Sky,P8,2,GP-103,切換
-GP-105,美術,6 區美術二輪,Season,P8,10,GP-035,可截圖
+GP-105,美術,校園各區美術二輪,Season,P8,10,GP-035,可截圖
 GP-106,美術,22 首發 NPC 外觀（+2 Phase 8）,Season,P8,6,GP-034,可辨識
 GP-107,美術,UI 圖示 60 個,Season,P8,4,GP-013,風格一致
 GP-108,UI,UI 打磨,Sky,P8,5,GP-013,手機不破版

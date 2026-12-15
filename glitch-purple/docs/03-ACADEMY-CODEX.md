@@ -18,12 +18,13 @@
 | ID | 課程 | 教師 NPC | 地點 | 時長 | 核心互動 | 獎勵 |
 |---|---|---|---|---|---|---|
 | course.magic_basics | 魔法基礎 | npc.teacher.magic | 教學樓 | 4 分 | 聽 3 句 → 看示範 → 打 3 靶 → 3 題測驗 | 學分 25、Codex 1、異能操作 |
-| course.elements | 元素理論 | npc.teacher.element | 教學樓  | 5 分 | 元素反應示範 → 配對 → 實作 | 學分 30、Codex 1、反應知識 |
-| course.combat | 戰鬥基礎 | npc.teacher.combat | 室外操場 | 5 分 | 閃避 3 次 → 格擋 1 次 → 5 連段 | 學分 30、Stamina 技巧 |
-| course.weapons | 武器操作 | npc.teacher.weapon | 室內操場 | 4 分 | 裝備 → 弱點攻擊 → 切換 | 學分 25、武器精通 |
-| course.world | 世界知識 | npc.teacher.history |  （教學大樓）| 4 分 | 讀 3 本書 → 5 題測驗 | 學分 20、Codex 1 |
+| course.elements | 元素理論 | npc.teacher.element | 教學樓 B | 5 分 | 元素示範 → 配對 → 實作 | 學分 30、Codex 1、元素知識 |
+| course.combat | 戰鬥基礎 | npc.teacher.combat | 訓練場 | 5 分 | 閃避 3 次 → 格擋 1 次 → 5 連段 | 學分 30、Stamina 技巧 |
+| course.weapons | 武器操作 | npc.teacher.weapon | 訓練場 | 4 分 | 裝備 → 弱點攻擊 → 切換 | 學分 25、武器精通 |
+| course.world | 世界知識 | npc.teacher.history | 圖書館 | 4 分 | 讀 3 本書 → 5 題測驗 | 學分 20、Codex 1 |
+| course.practical | 實戰訓練 | npc.teacher.practical | 訓練場 | 6 分 | 60 秒生存 → 擊敗 2 隻訓練怪 | 學分 40、精通 XP 80 |
 
-**解鎖順序**：魔法基礎 → 元素理論／戰鬥基礎 → 武器操作→ 世界知識。世界知識不強制，但完成後開放圖書館深處。
+**解鎖順序**：魔法基礎 → 元素理論／戰鬥基礎 → 武器操作／實戰訓練 → 世界知識。世界知識不強制，但完成後開放圖書館深處。
 
 ## 3. 課堂 Runtime
 
@@ -146,7 +147,7 @@
 |---|---|---|
 | 基本操作 | 快速掌握 | 自己摸索 |
 | 知識 | 解鎖 Codex | 探索／圖書館 |
-| 精通 XP | 課程 +50 | 實戰 +2/命中 |
+| 精通 XP | 課程 +50～150（依難度；通用值 +150 見 `02-COMBAT.md`／`06-PROGRESSION-ECONOMY.md`） | 實戰 +2/命中 |
 | 技巧 | 課程解鎖 | 實戰成就解鎖 |
 | 學分 | 有 | 無（可用其他來源換外觀） |
 
@@ -185,14 +186,13 @@
 | 世界歷史 | codex.history.origin | 世界的起源 | 世界知識課 | 是 |
 | 世界歷史 | codex.history.founding | 學院的創立 | 圖書館探索 | 是 |
 | 世界歷史 | codex.history.war | 過去的戰爭 | Boss 首殺 | 否 |
-| 世界歷史 | codex.history.kingdom | 王國的興起 | 主線（post-launch） | 是 |
+| 世界歷史 | codex.history.kingdom | 王國的興起 | post-launch（首發此欄留白；首發無主線） | 是 |
 | 世界歷史 | codex.history.calendar | 曆法與節慶 | 食堂 NPC | 是 |
 | 魔法研究 | codex.magic.basics | 魔法基礎 | 魔法基礎課 | 是 |
 | 魔法研究 | codex.magic.elements | 元素理論 | 元素理論課 | 是 |
 | 魔法研究 | codex.magic.contract | 許願契約 | 首次許願 | 是 |
-| 魔法研究 | codex.magic.glitch | 紫晶與故障 | 圖書館深處 | 否 |
 | 魔法研究 | codex.magic.forbidden | 禁忌研究 | Phase 8 | 否 |
-| 地理 | codex.geo.academy | 學院地理 | 探索 6 區 | 是 |
+| 地理 | codex.geo.academy | 學院地理 | 探索校園各區 | 是 |
 | 地理 | codex.geo.capital | 王都 | post-launch | 是 |
 | 地理 | codex.geo.castle | 城堡 | post-launch | 否 |
 | 生物 | codex.creature.slime | 訓練史萊姆 | 擊敗 10 隻 | 是 |
@@ -202,6 +202,7 @@
 | 學院 | codex.academy.rules | 學院規章 | 圖書館 | 是 |
 | 學院 | codex.academy.teachers | 教師名錄 | 完成 3 門課 | 是 |
 | 學院 | codex.academy.events | 學院活動 | 首次活動 | 否 |
+| 學院 | codex.academy.symbol | 學院的象徵 | 圖書館深處 | 是 |
 
 > 標題與內容是**佔位**，不是 canon；Season Frost 可全部改名／改寫。`公開=是` 的條目才會同步到網站。
 
@@ -210,12 +211,12 @@
 ```text
 新手引導 ─→ codex.magic.contract
 魔法基礎課 ─→ codex.magic.basics ─→ codex.magic.elements（元素課）
-探索 6 區 ─→ codex.geo.academy ─→ codex.academy.rules
+探索校園各區 ─→ codex.geo.academy ─→ codex.academy.rules
 擊敗 10 史萊姆 ─→ codex.creature.slime
 擊敗 5 微光 ─→ codex.creature.wisp
 Boss 首殺 ─→ codex.creature.riftbeast + codex.history.war
 世界知識課 ─→ codex.history.origin + codex.academy.founders
-圖書館探索 ─→ codex.history.founding + codex.magic.glitch
+圖書館探索 ─→ codex.history.founding
 ```
 
 ### 7.3 閱讀 UX
@@ -244,7 +245,6 @@ Codex 完成度給稱號／外觀，不給數值，避免強迫閱讀。
 
 1. **宇宙觀**：世界如何形成？魔法從哪來？`[Eldoria 魔法學院 魔法是每個人天生就有的 除了小説裏的Season]`
 2. **魔法本質**：願望、契約、元素的關係。`[待確認]`
-3. **紫晶與故障**：Glitch Purple 的「Glitch」是世界現象、視覺風格，還是兩者？`[單純覺得好聽加上去的 沒有其他意思]`
 4. **學院歷史**：創校者、創校目的、重大事件。`[待確認]`
 5. **王國與勢力**：王都、城堡、學院的政治關係。`[待確認]`
 6. **地理**：學院所在區域、王都、城堡、邊境，森林。`[這個世界包含上述的那些]`
@@ -291,4 +291,4 @@ Season 寫 design/lore/*.md（標記 canon / draft / private）
 - [ ] 課程是否要固定課表（多人同時上課）？目前是個人進度，Phase 8 再考慮團體課。
 - [ ] 出席獎勵是否會造成 FOMO？目前只有外觀碎片，可接受。
 - [ ] Codex 是否需要語音朗讀？Phase 8 再評估 `AudioTextToSpeech`。
-- [ ] 世界觀 12 章由 Season 先寫哪三章？（建議：魔法本質、學院歷史、紫晶與故障）
+- [ ] 世界觀 12 章由 Season 先寫哪三章？（建議：魔法本質、學院歷史、學院的象徵）

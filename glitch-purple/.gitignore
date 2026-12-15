@@ -1,0 +1,32 @@
+# Roblox / Roblox Studio
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.rbxl.lock
+*.rbxlx.lock
+
+# Wally
+/Packages/
+/Packages.lock
+
+# Builds
+/build/
+/backups/
+/sourcemap.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Logs / temp
+*.log
+*.tmp
+
+# Python
+__pycache__/
+*.pyc

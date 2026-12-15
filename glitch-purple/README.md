@@ -3,7 +3,7 @@
 > Wish Contract（WIC）原創 Roblox 企劃  
 > 平台：Roblox Studio / Luau  
 > 文件狀態：Phase 0（規劃與骨架規格）  
-> 最後更新：2026-12-10
+> 最後更新：2026-12-13
 
 ---
 
@@ -103,6 +103,15 @@ rojo build default.project.json -o build/GlitchPurple.rbxlx
 3. **三線分離**：普攻模式、武器、異能各自有資料與服務，不互相寫死。
 4. **沒有 canon 就不寫死**：世界觀未定案的地方一律 `[待世界觀確認]`，由 Season Frost 定案。
 5. **先垂直切片**：P0–P4 + 1 堂課先做成好玩、穩定、可測試，再擴 1.0。
+
+---
+
+## 更新與上傳（GitHub）
+
+- 文件 repo：<https://github.com/Tianci-Sky/WIC-web>（文件放在 `glitch-purple/` 資料夾）
+- 網站 repo：<https://github.com/Tianci-Sky/WIC-Website>（public，含 `out/` 靜態輸出）
+- **每次更新文件後**：重新產生對應 `.docx`（`python tools/md_to_docx.py` 或呼叫 `md_to_docx.convert()`）→ 同步 `glitch-purple/` 到 WIC-web → `git add -A` → `git commit` → `git push`。
+- **每次更新網站後**：`npm run build` → 同步到網站 repo → commit / push → 部署 Cloudflare。
 
 ---
 

@@ -12,6 +12,8 @@ shards.weekly,shards,每週任務,5,每週,—
 gold.upgrade,gold,武器升級,200-5000,—,+0～+10
 gold.shop,gold,商店,300-1500,—,練習弓／稀有
 gold.food,gold,食物 Buff,50,—,30 分鐘
+gold.painkiller,gold,瓶裝止痛藥（3 顆）,60,—,學院商店；散裝 25 金/顆；攜帶上限 3 瓶
+gold.painkiller_clinic,gold,醫務員每日止痛藥,0,每日 1 瓶（3 顆）,免費；不補 HP
 credits.cosmetic,credits,學院商店,50-300,—,稱號／制服
 shards.draw,shards,免費武器抽取,10,—,40 抽保底
 shards.skill,shards,技能升級,5-20,—,精通碎片

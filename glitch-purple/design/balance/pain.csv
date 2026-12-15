@@ -1,0 +1,22 @@
+id,value,unit,notes
+pain.max_pain,100,point,疼痛值滿值；觸發劇痛僵直
+pain.per_damage,1.0,multiplier,疼痛 = 實際扣 HP × 係數 × contextScale
+pain.pve_scale,0.5,multiplier,PvE 疼痛係數
+pain.pvp_scale,1.0,multiplier,PvP 疼痛係數
+pain.block_scale,0.5,multiplier,格擋成功再乘（疊加在 60% 減傷之上）
+pain.parry_scale,0,multiplier,招架成功完全不累積疼痛
+pain.guard_break_bonus,15,point,破防時額外疼痛
+pain.decay_delay,3,second,最後一次受傷後開始回落的延遲
+pain.decay_rate,10,point/s,疼痛自然回落速率
+pain.stagger_duration,3,second,劇痛僵直時間
+pain.stagger_immunity,1,second,僵直結束後免疫疼痛累積
+pain.consume_time,1.5,second,止痛藥讀條時間
+pain.consume_cooldown,6,second,成功用藥後冷卻（未滿預防與僵直解除共用）
+pain.relief_per_pill,25,percent,疼痛未滿時每顆削減當前疼痛值 25%
+pain.relief_max_pills,3,pill,一次最多吃 3 顆；上限削減 75%
+pain.pills_per_bottle,3,pill,一瓶 = 3 顆
+pain.bottle_price,60,gold,瓶裝 60 金（3 顆）
+pain.single_price,25,gold,散裝 25 金/顆；3 顆散裝 75 金 > 瓶裝 60 金
+pain.consume_interrupt_cd,2,second,讀條中斷後再吃冷卻
+pain.carry_limit,3,bottle,止痛藥攜帶上限（3 瓶 = 9 顆；快捷欄一屏顯示 3 顆）
+pain.hud_warn_threshold,70,percent,疼痛條開始脈衝提示的閾值
